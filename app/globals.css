@@ -113,12 +113,6 @@ button:not(.product-slide):active { opacity: .68; }
 .header-tools svg { width: clamp(21px, 1.85vw, 34px); height: auto; }
 .cart { gap: .36rem; font-size: .84375rem; font-weight: 500; }
 
-.hero-boundary {
-  /* The sticky continuation below may overlap, but cannot pull the catalog into the first screen. */
-  display: flow-root;
-  min-block-size: calc(var(--storefront-viewport) - var(--header-height));
-}
-
 .hero-stage { display: flow-root; }
 
 .hero {
@@ -133,29 +127,13 @@ button:not(.product-slide):active { opacity: .68; }
   min-block-size: calc(var(--storefront-viewport) - var(--header-height) - var(--hero-catalog-gap));
 }
 
-.hero-composition {
-  position: relative;
-  transform-origin: center;
-}
+.hero-composition { position: relative; }
 
 @media (prefers-reduced-motion: no-preference) {
-  @media (max-width: 800px), (hover: none) and (pointer: coarse) {
-    .signature:not([data-catalog-theme="black"]) .hero-stage {
-      --hero-overlap: clamp(150px, 24svh, 200px);
-      margin-block-end: calc(-1 * var(--hero-overlap));
-    }
-
-    .signature:not([data-catalog-theme="black"]) .hero-stage::after {
-      /* Extend the sticky range while keeping the catalog in its original flow position. */
-      display: block;
-      block-size: var(--hero-overlap);
-      content: "";
-    }
-
-    .signature:not([data-catalog-theme="black"]) .hero {
-      position: sticky;
-      inset-block-start: calc(-1 * var(--header-height) - 24px);
-    }
+  .signature:not([data-catalog-theme="black"]) .hero {
+    /* The catalog shares this sticky container and covers the stationary composition in document order. */
+    position: sticky;
+    inset-block-start: var(--header-height);
   }
 }
 
@@ -165,11 +143,6 @@ button:not(.product-slide):active { opacity: .68; }
   ::view-transition-group(ego-garment) { animation-duration: 420ms; animation-timing-function: var(--ease-out); }
   ::view-transition-old(root), ::view-transition-new(root) { animation-duration: 360ms; }
   .product-photos { view-transition-name: ego-garment; }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .hero-composition { transform: none !important; }
-  .hero-footer { opacity: 1 !important; }
 }
 
 @media (min-width: 720px) {
