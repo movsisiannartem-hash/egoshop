@@ -1,7 +1,7 @@
-:HL["/egoshop/_next/static/css/b677e12f35b2f249.css","style"]
+:HL["/egoshop/_next/static/css/805c4d45ec2343cc.css","style"]
 :HL["/egoshop/_next/static/css/c54293e774c37509.css","style"]
 :HL["/egoshop/_next/static/css/138e4c2e31e55b39.css","style"]
 3:[["children",{"s":"__PAGE__","h":160}]]
 2:[["children",{"s":{"n":"slug","t":"d","k":"prove-by-actions","s":[]},"h":65632,"c":"$Q3"}]]
 1:[["children",{"s":"products","h":131168,"c":"$Q2"}]]
-0:{"b":"YEgZuziSlqyf31EDNIWUE","t":{"t":{"s":"","h":131152,"c":"$Q1"}}}
+0:{"b":"nj3G11cEcRP6AGoVxsn12","t":{"t":{"s":"","h":131152,"c":"$Q1"}}}

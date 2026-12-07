@@ -4,7 +4,7 @@
   color-scheme: light;
   position: relative;
   z-index: 1;
-  padding: clamp(46px, 6vw, 94px) max(clamp(20px, 3.9vw, 68px), env(safe-area-inset-right))
+  padding: clamp(96px, 13svh, 168px) max(clamp(20px, 3.9vw, 68px), env(safe-area-inset-right))
     clamp(62px, 7vw, 110px) max(clamp(20px, 3.9vw, 68px), env(safe-area-inset-left));
   scroll-margin-block-start: var(--header-height);
 }
@@ -87,6 +87,7 @@ html:has(.collection-page) { background: #fff; color-scheme: light; }
 }
 
 @media (width < 720px) {
+  .collection-line { padding-block-start: clamp(112px, 22svh, 192px); }
   .collection-row {
     grid-template-columns: minmax(0, 1.27fr) minmax(0, 1fr) auto;
     gap: clamp(7px, 2vw, 14px);
