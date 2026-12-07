@@ -7,31 +7,23 @@ import { readStorefrontEntry, rememberStorefrontEntry } from "../components/stor
 import { priceFormat, productHref } from "../data/products";
 import type { Product } from "../data/products";
 
-const blackSizes = [
-  "(width < 720px) min(clamp(230px, calc(446px - 30vw), 290px), calc(.74 * (100vw - 2 * clamp(20px, 5.75vw, 28px))))",
-  "clamp(230px, 19.5vw, 280px)",
-].join(", ");
-
 const whiteSizes = [
   "(width < 720px) calc(min(clamp(230px, calc(446px - 30vw), 290px), calc(.74 * (100vw - 2 * clamp(20px, 5.75vw, 28px)))) * 1.12)",
   "calc(clamp(230px, 19.5vw, 280px) * 1.12)",
 ].join(", ");
 
-export function CatalogGrid({ products, carouselReady }: { products: readonly Product[]; carouselReady: boolean }) {
+export function CatalogGrid({ products }: { products: readonly Product[] }) {
   const grid = useRef<HTMLUListElement>(null);
-  const [visibleImages, setVisibleImages] = useState<ReadonlySet<string>>(() => new Set());
-  const [imageSizes, setImageSizes] = useState(whiteSizes);
+  const [visibleImages, setVisibleImages] = useState<ReadonlySet<string>>(() => new Set(products.slice(0, 2).map(({ id }) => id)));
   const [frontReady, setFrontReady] = useState(false);
   const [hoveredId, setHoveredId] = useState<string | null>(null);
-  const [hasScrolled, setHasScrolled] = useState(false);
   const frontImage = products[0]?.frontImage;
-  const canLoadImages = carouselReady || hasScrolled;
 
   useLayoutEffect(() => {
     const saved = readStorefrontEntry();
     if (!saved?.seen.length) return;
     const seen = new Set(saved.seen);
-    setVisibleImages(seen);
+    setVisibleImages((previous) => new Set([...previous, ...seen]));
     grid.current?.querySelectorAll<HTMLElement>("[data-catalog-image]").forEach((photo) => {
       if (!seen.has(photo.dataset.catalogImage!)) return;
       const card = photo.closest<HTMLElement>(".catalog-card");
@@ -40,20 +32,6 @@ export function CatalogGrid({ products, carouselReady }: { products: readonly Pr
   }, []);
 
   useEffect(() => {
-    if (canLoadImages) return;
-
-    // Let visitors who scroll immediately load the catalog while the hero is still loading.
-    const handleScroll = () => {
-      if (window.scrollY > 0) setHasScrolled(true);
-    };
-    window.addEventListener("scroll", handleScroll, { passive: true });
-    handleScroll();
-    return () => window.removeEventListener("scroll", handleScroll);
-  }, [canLoadImages]);
-
-  useEffect(() => {
-    if (!canLoadImages) return;
-    if (grid.current?.closest('[data-catalog-theme="black"]')) setImageSizes(blackSizes);
     const photos = grid.current?.querySelectorAll<HTMLElement>("[data-catalog-image]");
     if (!photos?.length) return;
     if (!("IntersectionObserver" in window)) {
@@ -73,7 +51,7 @@ export function CatalogGrid({ products, carouselReady }: { products: readonly Pr
     }, { rootMargin: "240px 0px 360px" });
     photos.forEach((photo) => observer.observe(photo));
     return () => observer.disconnect();
-  }, [products, canLoadImages]);
+  }, [products]);
 
   useEffect(() => {
     const list = grid.current;
@@ -102,7 +80,7 @@ export function CatalogGrid({ products, carouselReady }: { products: readonly Pr
             return;
           }
           if (!photoReady) card.dataset.catalogPhotoLate = "";
-          nextRevealAt = now + 140;
+          nextRevealAt = now + 100;
         }
         inView.delete(card);
         observer.unobserve(card);
@@ -242,7 +220,7 @@ export function CatalogGrid({ products, carouselReady }: { products: readonly Pr
             className="catalog-back"
             src={product.image}
             srcSet={`${product.smallImage} 640w, ${product.mediumImage} 960w, ${product.image} 1280w, ${product.largeImage} 1920w`}
-            sizes={imageSizes}
+            sizes={whiteSizes}
             width={1280}
             height={1379}
             decoding="async"

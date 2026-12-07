@@ -1,0 +1,76 @@
+1:"$Sreact.fragment"
+3:I[6472,[],""]
+4:I[9838,[],""]
+d:"static/chunks/585-cdd3c67bc08a5b83.js"
+e:"static/chunks/229-d892ffb1401378d3.js"
+f:"static/chunks/app/collections/%5Bslug%5D/page-2bb7c1e931000377.js"
+10:I[2773,["585","$d","229","$e","8","$f"],"PureCatalog"]
+14:"ViewportBoundary"
+15:I[7621,[],"$14"]
+16:"MetadataBoundary"
+17:I[7621,[],"$16"]
+18:"$Sreact.suspense"
+:HL["/egoshop/_next/static/css/b677e12f35b2f249.css","style"]
+2:T4d0,
+(() => {
+  const page = document.documentElement;
+  const handset = matchMedia("(max-width: 800px) and (orientation: portrait) and (pointer: coarse)");
+  let width = 0;
+
+  function measure(force) {
+    if (!force && width === innerWidth) return;
+    width = innerWidth;
+    if (!handset.matches) {
+      page.style.removeProperty("--storefront-viewport-floor");
+      return;
+    }
+    const viewport = window.visualViewport;
+    const layoutHeight = document.documentElement.clientHeight;
+    const visibleBottom = viewport?.scale === 1 ? viewport.offsetTop + viewport.height : 0;
+    const fullWidth = window === window.top && Math.abs(screen.width - width) <= 1;
+    const portraitScreen = screen.height > screen.width && layoutHeight >= screen.height * .75;
+    const displayHeight = fullWidth && portraitScreen ? screen.height : 0;
+    const floor = Math.ceil(Math.max(layoutHeight, innerHeight, visibleBottom, displayHeight));
+    page.style.setProperty("--storefront-viewport-floor", floor + "px");
+  }
+
+  measure(true);
+  window.addEventListener("resize", () => measure(false), { passive: true });
+  handset.addEventListener("change", () => measure(true));
+  window.addEventListener("pageshow", () => measure(true));
+})();
+6:X
+9:X
+9:C
+c:[["children",{"s":"__PAGE__","h":160,"d":{"r":["$","$1","c",{"children":[[["$","$L10","counter-strike",{"title":"Counter-Strike Collection","products":[{"id":"fut9","collectionId":"counter-strike","title":"BORN TO WIN","player":"s1mple","price":2000,"frontImage":"/egoshop/signature/ego-front.webp","frontThumbnail":"/egoshop/signature/ego-front-thumb.webp","backThumbnail":"/egoshop/signature/born-to-win-thumb.webp","sizes":["XS","S","M","L","XL","XXL","3XL","4XL","5XL","6XL"],"image":"/egoshop/signature/born-to-win-1280.webp","smallImage":"/egoshop/signature/born-to-win-640.webp","mediumImage":"/egoshop/signature/born-to-win-960.webp","largeImage":"/egoshop/signature/born-to-win-1920.webp","slug":"born-to-win"},{"id":"fut4","collectionId":"counter-strike","title":"PROVE BY ACTIONS","player":"kyousuke","price":2000,"frontImage":"/egoshop/signature/ego-front.webp","frontThumbnail":"/egoshop/signature/ego-front-thumb.webp","backThumbnail":"/egoshop/signature/prove-by-actions-thumb.webp","sizes":"$c:0:1:d:r:props:children:0:0:props:products:0:sizes","image":"/egoshop/signature/prove-by-actions-1280.webp","smallImage":"/egoshop/signature/prove-by-actions-640.webp","mediumImage":"/egoshop/signature/prove-by-actions-960.webp","largeImage":"/egoshop/signature/prove-by-actions-1920.webp","slug":"prove-by-actions"},{"id":"fut3","collectionId":"counter-strike","title":"BUT ONE DAY","player":"m0NESY","price":2000,"frontImage":"/egoshop/signature/ego-front.webp","frontThumbnail":"/egoshop/signature/ego-front-thumb.webp","backThumbnail":"/egoshop/signature/but-one-day-thumb.webp","sizes":"$c:0:1:d:r:props:children:0:0:props:products:0:sizes","image":"/egoshop/signature/but-one-day-1280.webp","smallImage":"/egoshop/signature/but-one-day-640.webp","mediumImage":"/egoshop/signature/but-one-day-960.webp","largeImage":"/egoshop/signature/but-one-day-1920.webp","slug":"but-one-day"},{"id":"fut6","collectionId":"counter-strike","title":"NO COMMENTS","player":"zont1x","price":2000,"frontImage":"/egoshop/signature/ego-front.webp","frontThumbnail":"/egoshop/signature/ego-front-thumb.webp","backThumbnail":"/egoshop/signature/no-comments-thumb.webp","sizes":"$c:0:1:d:r:props:children:0:0:props:products:0:sizes","image":"/egoshop/signature/no-comments-1280.webp","smallImage":"/egoshop/signature/no-comments-640.webp","mediumImage":"/egoshop/signature/no-comments-960.webp","largeImage":"/egoshop/signature/no-comments-1920.webp","slug":"no-comments"},{"id":"fut7","collectionId":"counter-strike","title":"WATCH DEMO","player":"deko","price":2000,"frontImage":"/egoshop/signature/ego-front.webp","frontThumbnail":"/egoshop/signature/ego-front-thumb.webp","backThumbnail":"/egoshop/signature/watch-demo-thumb.webp","sizes":"$c:0:1:d:r:props:children:0:0:props:products:0:sizes","image":"/egoshop/signature/watch-demo-1280.webp","smallImage":"/egoshop/signature/watch-demo-640.webp","mediumImage":"/egoshop/signature/watch-demo-960.webp","largeImage":"/egoshop/signature/watch-demo-1920.webp","slug":"watch-demo"},{"id":"fut5","collectionId":"counter-strike","title":"I JUST F**KING DESTROYED THEM","player":"donk","price":2000,"frontImage":"/egoshop/signature/ego-front.webp","frontThumbnail":"/egoshop/signature/ego-front-thumb.webp","backThumbnail":"/egoshop/signature/destroyed-them-thumb.webp","sizes":"$c:0:1:d:r:props:children:0:0:props:products:0:sizes","image":"/egoshop/signature/destroyed-them-1280.webp","smallImage":"/egoshop/signature/destroyed-them-640.webp","mediumImage":"/egoshop/signature/destroyed-them-960.webp","largeImage":"/egoshop/signature/destroyed-them-1920.webp","slug":"destroyed-them"},{"id":"fut8","collectionId":"counter-strike","title":"LIMITLESS POTENTIAL","player":"molodoy","price":2000,"frontImage":"/egoshop/signature/ego-front.webp","frontThumbnail":"/egoshop/signature/ego-front-thumb.webp","backThumbnail":"/egoshop/signature/limitless-potential-thumb.webp","sizes":"$c:0:1:d:r:props:children:0:0:props:products:0:sizes","image":"/egoshop/signature/limitless-potential-1280.webp","smallImage":"/egoshop/signature/limitless-potential-640.webp","mediumImage":"/egoshop/signature/limitless-potential-960.webp","largeImage":"/egoshop/signature/limitless-potential-1920.webp","slug":"limitless-potential"},{"id":"fut1","collectionId":"counter-strike","title":"WORDS / ACTIONS","player":"kyousuke","price":2000,"frontImage":"/egoshop/signature/ego-front.webp","frontThumbnail":"/egoshop/signature/ego-front-thumb.webp","backThumbnail":"/egoshop/signature/words-actions-thumb.webp","sizes":"$c:0:1:d:r:props:children:0:0:props:products:0:sizes","image":"/egoshop/signature/words-actions-1280.webp","smallImage":"/egoshop/signature/words-actions-640.webp","mediumImage":"/egoshop/signature/words-actions-960.webp","largeImage":"/egoshop/signature/words-actions-1920.webp","slug":"words-actions"},{"id":"fut2","collectionId":"counter-strike","title":"BORN TO SHINE","player":"m0NESY","price":2000,"frontImage":"/egoshop/signature/ego-front.webp","frontThumbnail":"/egoshop/signature/ego-front-thumb.webp","backThumbnail":"/egoshop/signature/born-to-shine-thumb.webp","sizes":"$c:0:1:d:r:props:children:0:0:props:products:0:sizes","image":"/egoshop/signature/born-to-shine-1280.webp","smallImage":"/egoshop/signature/born-to-shine-640.webp","mediumImage":"/egoshop/signature/born-to-shine-960.webp","largeImage":"/egoshop/signature/born-to-shine-1920.webp","slug":"born-to-shine"}]}]],["$L11"],"$L12"]}],"p":"$@13","v":null,"s":"$6"}}]]
+a:[["children",{"s":{"n":"slug","t":"d","k":"counter-strike","s":[]},"h":65632,"d":{"r":["$","$1","c",{"children":[null,["$","$L3",null,{"parallelRouterKey":"children","template":["$","$L4",null,{}]}]]}],"p":"$@b","v":"$9","s":"$6"},"c":"$Qc"}]]
+7:[["children",{"s":"collections","h":131168,"d":{"r":["$","$1","c",{"children":[null,["$","$L3",null,{"parallelRouterKey":"children","template":["$","$L4",null,{}]}]]}],"p":"$@8","v":"$9","s":"$6"},"c":"$Qa"}]]
+0:{"t":{"t":{"s":"","h":131152,"d":{"r":["$","$1","c",{"children":[[["$","link","0",{"rel":"stylesheet","href":"/egoshop/_next/static/css/b677e12f35b2f249.css","precedence":"next"}]],["$","html",null,{"lang":"ru","suppressHydrationWarning":true,"children":["$","body",null,{"children":[["$","script",null,{"dangerouslySetInnerHTML":{"__html":"$2"}}],["$","$L3",null,{"parallelRouterKey":"children","template":["$","$L4",null,{}],"notFound":[[["$","title",null,{"children":"404: This page could not be found."}],["$","div",null,{"style":{"fontFamily":"system-ui,\"Segoe UI\",Roboto,Helvetica,Arial,sans-serif,\"Apple Color Emoji\",\"Segoe UI Emoji\"","height":"100vh","textAlign":"center","display":"flex","flexDirection":"column","alignItems":"center","justifyContent":"center"},"children":["$","div",null,{"children":[["$","style",null,{"dangerouslySetInnerHTML":{"__html":"body{color:#000;background:#fff;margin:0}.next-error-h1{border-right:1px solid rgba(0,0,0,.3)}@media (prefers-color-scheme:dark){body{color:#fff;background:#000}.next-error-h1{border-right:1px solid rgba(255,255,255,.3)}}"}}],["$","h1",null,{"className":"next-error-h1","style":{"display":"inline-block","margin":"0 20px 0 0","padding":"0 23px 0 0","fontSize":24,"fontWeight":500,"verticalAlign":"top","lineHeight":"49px"},"children":404}],["$","div",null,{"style":{"display":"inline-block"},"children":["$","h2",null,{"style":{"fontSize":14,"fontWeight":400,"lineHeight":"49px","margin":0},"children":"This page could not be found."}]}]]}]}]],[]]}]]}]}]]}],"p":"$@5","v":null,"s":"$6"},"c":"$Q7"},"h":{"r":["$","$1","h",{"children":[null,["$","$L15",null,{"children":[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1, viewport-fit=cover"}],["$","meta","2",{"name":"theme-color","content":"#ffffff"}]]}],["$","$L17",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$18",null,{"name":"Next.Metadata","children":[["$","title","0",{"children":"Counter-Strike Collection | EGO"}],["$","meta","1",{"name":"description","content":"Counter-Strike Collection — коллекция EGO."}],["$","link","2",{"rel":"canonical","href":"https://movsisiannartem-hash.github.io/egoshop/collections/counter-strike/"}],["$","meta","3",{"property":"og:title","content":"Counter-Strike Collection | EGO"}],["$","meta","4",{"property":"og:description","content":"Counter-Strike Collection — коллекция EGO."}],["$","meta","5",{"property":"og:url","content":"https://movsisiannartem-hash.github.io/egoshop/collections/counter-strike/"}],["$","meta","6",{"property":"og:site_name","content":"EGO"}],["$","meta","7",{"property":"og:locale","content":"ru_RU"}],["$","meta","8",{"property":"og:image","content":"https://movsisiannartem-hash.github.io/egoshop/ego-logo-share.jpg"}],["$","meta","9",{"property":"og:image:type","content":"image/jpeg"}],"$L19","$L1a","$L1b","$L1c","$L1d","$L1e","$L1f","$L20","$L21","$L22","$L23","$L24","$L25"]}]}],null]}],null]}],"p":"$@26","v":null,"s":"$6"}},"a":"$@27","u":"$@28","b":"YEgZuziSlqyf31EDNIWUE"}
+29:I[7621,[],"OutletBoundary"]
+2b:I[5635,[],"IconMark"]
+:HL["/egoshop/_next/static/css/c54293e774c37509.css","style"]
+11:["$","link","0",{"rel":"stylesheet","href":"/egoshop/_next/static/css/c54293e774c37509.css","precedence":"next"}]
+12:["$","$L29",null,{"children":["$","$18",null,{"name":"Next.MetadataOutlet","children":"$@2a"}]}]
+19:["$","meta","10",{"property":"og:image:width","content":"1200"}]
+1a:["$","meta","11",{"property":"og:image:height","content":"630"}]
+1b:["$","meta","12",{"property":"og:image:alt","content":"Белый логотип EGO на чёрном фоне."}]
+1c:["$","meta","13",{"property":"og:type","content":"website"}]
+1d:["$","meta","14",{"name":"twitter:card","content":"summary_large_image"}]
+1e:["$","meta","15",{"name":"twitter:title","content":"Counter-Strike Collection | EGO"}]
+1f:["$","meta","16",{"name":"twitter:description","content":"Counter-Strike Collection — коллекция EGO."}]
+20:["$","meta","17",{"name":"twitter:image","content":"https://movsisiannartem-hash.github.io/egoshop/ego-logo-share.jpg"}]
+21:["$","meta","18",{"name":"twitter:image:alt","content":"Белый логотип EGO на чёрном фоне."}]
+22:["$","link","19",{"rel":"icon","href":"/egoshop/ego-icon-32.png","sizes":"32x32","type":"image/png"}]
+23:["$","link","20",{"rel":"icon","href":"/egoshop/ego-icon.svg","sizes":"any","type":"image/svg+xml"}]
+24:["$","link","21",{"rel":"apple-touch-icon","href":"/egoshop/ego-apple-touch-icon.png","sizes":"180x180","type":"image/png"}]
+25:["$","$L2b","22",{}]
+6:300
+2a:null
+28:true
+6:C
+27:0
+b:"$undefined"
+8:"$undefined"
+5:"$undefined"
+26:"$undefined"
+13:"$undefined"

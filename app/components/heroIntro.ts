@@ -4,9 +4,10 @@ export const heroIntroScript = `
   const hero = document.currentScript?.parentElement;
   const motion = matchMedia("(prefers-reduced-motion: reduce)");
   const navigation = performance.getEntriesByType("navigation")[0];
-  const fromProduct = document.referrer.startsWith(location.origin + location.pathname + "products/");
-  const sectionLink = ["#catalog", "#about", "#contacts"].includes(location.hash);
-  if (!hero || sectionLink || fromProduct || motion.matches || navigator.connection?.saveData || navigation?.type === "back_forward") return;
+  const internalReferrer = ["products/", "collections/"].some((section) =>
+    document.referrer.startsWith(location.origin + location.pathname + section));
+  const sectionLink = ["#top", "#catalog", "#about", "#contacts"].includes(location.hash);
+  if (!hero || sectionLink || internalReferrer || motion.matches || navigator.connection?.saveData || navigation?.type === "back_forward") return;
 
   const start = performance.now();
   const mobile = matchMedia("(max-width: 800px)").matches;

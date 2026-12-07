@@ -9,7 +9,7 @@ export function CollectionCTA() {
       event.preventDefault();
       scrollToCatalog();
     }}>
-      Вся коллекция
+      Все коллекции
       <ArrowUpRightIcon weight="light" aria-hidden="true" />
     </a>
   );

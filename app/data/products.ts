@@ -3,6 +3,7 @@ export type ShirtSize = (typeof shirtSizes)[number];
 
 export type Product = Readonly<{
   id: string;
+  collectionId: string;
   title: string;
   image: string;
   smallImage: string;
@@ -36,9 +37,12 @@ export function productHref(slug: string) {
   return `${storefrontHome}products/${slug}/`;
 }
 
-function shirt(id: string, title: string, slug: string, player: string): Product {
+const counterStrikeId = "counter-strike";
+
+function shirt(collectionId: string, id: string, title: string, slug: string, player: string): Product {
   return {
     id,
+    collectionId,
     title,
     player,
     price: 2000,
@@ -54,16 +58,43 @@ function shirt(id: string, title: string, slug: string, player: string): Product
   };
 }
 
-export const products = [
-  shirt("fut9", "BORN TO WIN", "born-to-win", "s1mple"),
-  shirt("fut4", "PROVE BY ACTIONS", "prove-by-actions", "kyousuke"),
-  shirt("fut3", "BUT ONE DAY", "but-one-day", "m0NESY"),
-  shirt("fut6", "NO COMMENTS", "no-comments", "zont1x"),
-  shirt("fut7", "WATCH DEMO", "watch-demo", "deko"),
-  shirt("fut5", "I JUST F**KING DESTROYED THEM", "destroyed-them", "donk"),
-  shirt("fut8", "LIMITLESS POTENTIAL", "limitless-potential", "molodoy"),
-  shirt("fut1", "WORDS / ACTIONS", "words-actions", "kyousuke"),
-  shirt("fut2", "BORN TO SHINE", "born-to-shine", "m0NESY"),
+const inventory = [
+  shirt(counterStrikeId, "fut9", "BORN TO WIN", "born-to-win", "s1mple"),
+  shirt(counterStrikeId, "fut4", "PROVE BY ACTIONS", "prove-by-actions", "kyousuke"),
+  shirt(counterStrikeId, "fut3", "BUT ONE DAY", "but-one-day", "m0NESY"),
+  shirt(counterStrikeId, "fut6", "NO COMMENTS", "no-comments", "zont1x"),
+  shirt(counterStrikeId, "fut7", "WATCH DEMO", "watch-demo", "deko"),
+  shirt(counterStrikeId, "fut5", "I JUST F**KING DESTROYED THEM", "destroyed-them", "donk"),
+  shirt(counterStrikeId, "fut8", "LIMITLESS POTENTIAL", "limitless-potential", "molodoy"),
+  shirt(counterStrikeId, "fut1", "WORDS / ACTIONS", "words-actions", "kyousuke"),
+  shirt(counterStrikeId, "fut2", "BORN TO SHINE", "born-to-shine", "m0NESY"),
 ] as const;
 
-export const initialProductIndex = 1;
+type Collection = Readonly<{
+  id: string;
+  slug: string;
+  title: string;
+  coverProductId: string;
+  published: boolean;
+  order: number;
+  description?: string;
+  seo?: { title?: string; description?: string };
+}>;
+
+const collectionRegistry: readonly Collection[] = [
+  {
+    id: counterStrikeId,
+    slug: "counter-strike",
+    title: "Counter-Strike Collection",
+    coverProductId: "fut9",
+    published: true,
+    order: 1,
+  },
+];
+
+export const collections = collectionRegistry.filter(({ published }) => published).sort((a, b) => a.order - b.order);
+export const products = inventory.filter(({ collectionId }) => collections.some(({ id }) => id === collectionId));
+export const collectionProducts = (id: string) => products.filter(({ collectionId }) => collectionId === id);
+export const collectionHref = (slug: string) => `${storefrontHome}collections/${slug}/`;
+
+export const initialProductIndex = Math.max(0, products.findIndex(({ slug }) => slug === "prove-by-actions"));

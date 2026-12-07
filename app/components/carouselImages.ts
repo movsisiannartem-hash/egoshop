@@ -50,7 +50,7 @@ export async function prepareStepImages(stage: HTMLDivElement, direction: Direct
   return results.every(Boolean);
 }
 
-export function warmCarouselImages(stage: HTMLDivElement, onVisibleImagesReady: () => void) {
+export function warmCarouselImages(stage: HTMLDivElement) {
   const images = [-4, -3, -2, -1, 0, 1, 2, 3, 4].map((offset) => imageAt(stage, offset));
   let cancelled = false;
 
@@ -59,7 +59,6 @@ export function warmCarouselImages(stage: HTMLDivElement, onVisibleImagesReady: 
     if (cancelled) return;
     await Promise.all([load(images[3], "auto"), load(images[5], "auto")]);
     if (cancelled) return;
-    onVisibleImagesReady();
     // Keep both swipe directions ready, one low-priority pair at a time.
     for (const distance of [2, 3, 4]) {
       if (cancelled) return;

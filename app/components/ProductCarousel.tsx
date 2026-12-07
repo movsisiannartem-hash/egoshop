@@ -47,7 +47,7 @@ function positionFor(offset: number): SlidePosition {
   return offset < 0 ? "offstage-left" : "offstage-right";
 }
 
-export function ProductCarousel({ onSelect, onReady }: { onSelect: (product: Product) => void; onReady: () => void }) {
+export function ProductCarousel({ onSelect }: { onSelect: (product: Product) => void }) {
   const [activeIndex, setActiveIndex] = useState(initialProductIndex);
   const stage = useRef<HTMLDivElement>(null);
   const gesture = useRef<Gesture | null>(null);
@@ -77,8 +77,8 @@ export function ProductCarousel({ onSelect, onReady }: { onSelect: (product: Pro
   }, []);
 
   useEffect(() => {
-    if (stage.current) return warmCarouselImages(stage.current, onReady);
-  }, [activeIndex, onReady]);
+    if (stage.current) return warmCarouselImages(stage.current);
+  }, [activeIndex]);
 
   useEffect(() => () => {
     cancelAnimationFrame(pendingFrame.current);

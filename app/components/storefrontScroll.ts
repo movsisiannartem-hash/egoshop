@@ -1,6 +1,8 @@
 import type { MouseEvent } from "react";
+import { rememberStorefrontEntry } from "./storefrontHistory";
 
 export const primaryNavigation = [
+  { title: "Главная", action: "top" },
   { title: "Каталог", action: "catalog" },
   { title: "О бренде", action: "about" },
   { title: "Контакты", action: "contacts" },
@@ -71,17 +73,25 @@ function scrollToSection(id: StorefrontSection) {
   if (!section) return;
 
   const hash = `#${id}`;
-  if (location.hash !== hash) history.pushState(history.state, "", hash);
+  if (location.hash !== hash) pushSection(hash);
   section.focus({ preventScroll: true });
   const headerHeight = document.querySelector<HTMLElement>(".header")?.offsetHeight ?? 0;
   scrollWindow(window.scrollY + section.getBoundingClientRect().top - headerHeight);
+}
+
+function pushSection(href: string) {
+  rememberStorefrontEntry();
+  history.pushState({ ...history.state, egoStorefront: undefined }, "", href);
 }
 
 export function scrollToSectionAfterMenu(id: StorefrontSection) {
   cancelAnimationFrame(pendingSectionScroll);
   // Give the dialog time to restore focus and release the scroll lock.
   pendingSectionScroll = requestAnimationFrame(() => {
-    pendingSectionScroll = requestAnimationFrame(() => scrollToSection(id));
+    pendingSectionScroll = requestAnimationFrame(() => {
+      if (id === "top") scrollToTop();
+      else scrollToSection(id);
+    });
   });
 }
 
@@ -90,7 +100,7 @@ export const scrollToCatalogAfterMenu = () => scrollToSectionAfterMenu("catalog"
 
 export function scrollToTop() {
   cancelAnimationFrame(pendingSectionScroll);
-  if (location.hash) history.pushState(history.state, "", location.pathname + location.search);
+  if (location.hash) pushSection(location.pathname + location.search);
   document.getElementById("signature-title")?.focus({ preventScroll: true });
   scrollWindow(0);
 }

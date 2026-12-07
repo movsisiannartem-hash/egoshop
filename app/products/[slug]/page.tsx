@@ -5,7 +5,6 @@ import { notFound } from "next/navigation";
 import { products } from "../../data/products";
 import { siteMetadata } from "../../data/siteMetadata";
 import { Header } from "../../components/Header";
-import { storefrontViewportScript } from "../../components/storefrontViewport";
 import { ProductDetails } from "../ProductDetails";
 import "../product.css";
 
@@ -42,7 +41,6 @@ export default async function ProductPage(props: PageProps) {
 
   return (
     <div className="product-page" suppressHydrationWarning>
-      <script dangerouslySetInnerHTML={{ __html: storefrontViewportScript }} />
       <Header productPage />
       <ProductDetails key={product.id} product={product} preview={preview} />
     </div>

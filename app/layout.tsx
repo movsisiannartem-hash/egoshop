@@ -1,9 +1,12 @@
 import type { Metadata, Viewport } from "next";
 import type { ReactNode } from "react";
+import { storefrontViewportScript } from "./components/storefrontViewport";
 import "@fontsource-variable/manrope/wght.css";
 import "./globals.css";
 import "./intro.css";
 import "./navigation.css";
+import "./collections/collections.css";
+import "./catalog/catalog.css";
 
 const basePath = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
 
@@ -24,8 +27,11 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
-    <html lang="ru">
-      <body>{children}</body>
+    <html lang="ru" suppressHydrationWarning>
+      <body>
+        <script dangerouslySetInnerHTML={{ __html: storefrontViewportScript }} />
+        {children}
+      </body>
     </html>
   );
 }

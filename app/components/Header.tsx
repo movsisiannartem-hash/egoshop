@@ -10,25 +10,25 @@ import { StorefrontNavigation } from "./StorefrontNavigation";
 import { isSameTabClick, scrollToCatalogAfterMenu, scrollToSectionAfterMenu, scrollToTop } from "./storefrontScroll";
 import type { StorefrontSection } from "./storefrontScroll";
 import { useStorefrontDialog } from "./useStorefrontDialog";
+import { useCollectionNavigation } from "./collectionNavigation";
 
 type HeaderSection = "hero" | StorefrontSection;
 
 const sectionHash = (section: StorefrontSection) => `#${section}`;
 const homeSection = (section: StorefrontSection) => `${storefrontHome}${sectionHash(section)}`;
-const visitSection = (section: StorefrontSection) => window.location.assign(homeSection(section));
-const visitCatalog = () => visitSection("catalog");
-
-export function Header({ productPage = false }: { productPage?: boolean }) {
+export function Header({ productPage = false, collectionPage = false }: { productPage?: boolean; collectionPage?: boolean }) {
+  const innerPage = productPage || collectionPage;
+  const { navigate } = useCollectionNavigation();
   const header = useRef<HTMLElement>(null);
   const [section, setSection] = useState<HeaderSection | null>(null);
   const quantity = useCartQuantity();
   const search = useStorefrontDialog();
   const cart = useStorefrontDialog();
   const searchInput = useRef<HTMLInputElement>(null);
-  const showWordmark = productPage || (section !== null && section !== "hero");
+  const showWordmark = innerPage || (section !== null && section !== "hero");
 
   useEffect(() => {
-    if (productPage) return;
+    if (innerPage) return;
     const bar = header.current;
     const catalog = document.getElementById("catalog");
     const stage = catalog?.closest(".hero-stage");
@@ -36,7 +36,6 @@ export function Header({ productPage = false }: { productPage?: boolean }) {
     const contacts = document.getElementById("contacts");
     if (!bar || !catalog || !about || !contacts || !stage) return;
 
-    const white = !bar.closest('[data-catalog-theme="black"]');
     let catalogStart = Infinity;
     let aboutStart = Infinity;
     let contactsStart = Infinity;
@@ -46,7 +45,7 @@ export function Header({ productPage = false }: { productPage?: boolean }) {
     let atContacts = false;
     let currentSection: HeaderSection | null = null;
     let frame = 0;
-    const reachesCatalog = (y: number) => y >= catalogStart - (white ? (visible ? 6 : 1) : (visible ? 26 : 2));
+    const reachesCatalog = (y: number) => y >= catalogStart - (visible ? 6 : 1);
     const reachesContacts = (y: number) => y >= contactsStart - (atContacts ? 6 : 1);
     const reachesAbout = (y: number) => y >= aboutStart - (atAbout ? 6 : 1);
     const schedule = () => {
@@ -100,18 +99,19 @@ export function Header({ productPage = false }: { productPage?: boolean }) {
       window.removeEventListener("resize", measure);
       window.removeEventListener("pageshow", measure);
     };
-  }, [productPage]);
+  }, [innerPage]);
 
   return (
     <header ref={header} className="header" data-catalog-visible={section === "catalog"} data-about-visible={section === "about"}
-      data-section-ready={productPage || section !== null}>
-      <StorefrontNavigation sectionHref={productPage ? homeSection : sectionHash}
-        onSection={productPage ? visitSection : scrollToSectionAfterMenu} />
-      <a className="header-home" href={productPage ? storefrontHome : "#top"} inert={!showWordmark} data-visible={showWordmark}
+      data-section-ready={innerPage || section !== null}>
+      <StorefrontNavigation sectionHref={innerPage ? homeSection : sectionHash}
+        onSection={innerPage ? (target) => navigate(homeSection(target)) : scrollToSectionAfterMenu} />
+      <a className="header-home" href={innerPage ? storefrontHome : "#top"} inert={!showWordmark} data-visible={showWordmark}
         aria-label="EGO — в начало страницы" onClick={(event) => {
-          if (productPage || !isSameTabClick(event)) return;
+          if (!isSameTabClick(event)) return;
           event.preventDefault();
-          scrollToTop();
+          if (innerPage) navigate(homeSection("top"));
+          else scrollToTop();
         }}>
         <HeroBrandLogo className="header-wordmark" />
       </a>
@@ -130,8 +130,8 @@ export function Header({ productPage = false }: { productPage?: boolean }) {
         </button>
       </div>
       <SearchPanel dialog={search} input={searchInput} />
-      <CartPanel dialog={cart} catalogHref={productPage ? homeSection("catalog") : "#catalog"}
-        onCatalog={productPage ? visitCatalog : scrollToCatalogAfterMenu} />
+      <CartPanel dialog={cart} catalogHref={innerPage ? homeSection("catalog") : "#catalog"}
+        onCatalog={innerPage ? () => navigate(homeSection("catalog")) : scrollToCatalogAfterMenu} />
     </header>
   );
 }

@@ -101,6 +101,8 @@
 }
 
 .search-result:focus-visible { outline-offset: -2px; }
+.search-collection-result .shop-model { grid-column: 2; }
+.search-collection-result svg { grid-column: 4; }
 .search-result img, .cart-photo img { display: block; inline-size: 100%; block-size: auto; }
 .shop-model, .cart-item-details { display: grid; align-content: start; gap: 3px; min-inline-size: 0; }
 .shop-title { font-size: .875rem; font-weight: 700; line-height: 1.25; overflow-wrap: anywhere; }

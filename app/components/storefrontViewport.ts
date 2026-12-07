@@ -2,7 +2,7 @@
 // content outside the height reported by the layout viewport.
 export const storefrontViewportScript = `
 (() => {
-  const page = document.currentScript.parentElement;
+  const page = document.documentElement;
   const handset = matchMedia("(max-width: 800px) and (orientation: portrait) and (pointer: coarse)");
   let width = 0;
 

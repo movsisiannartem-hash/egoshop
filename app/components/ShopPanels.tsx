@@ -6,7 +6,8 @@ import { ArrowUpRightIcon, MagnifyingGlassIcon, MinusIcon, PlusIcon, XIcon } fro
 import { useEffect, useRef, useState } from "react";
 import type { MouseEvent, RefObject } from "react";
 import { changeCartLine, useCartLines } from "../data/cart";
-import { priceFormat, products, productHref } from "../data/products";
+import { collectionHref, collectionProducts, collections, priceFormat, products, productHref } from "../data/products";
+import { useCollectionNavigation } from "./collectionNavigation";
 import { rememberStorefrontEntry } from "./storefrontHistory";
 import { isSameTabClick } from "./storefrontScroll";
 import type { StorefrontDialog } from "./useStorefrontDialog";
@@ -27,6 +28,7 @@ export function SearchPanel({ dialog, input }: {
   input: RefObject<HTMLInputElement | null>;
 }) {
   const [query, setQuery] = useState("");
+  const { navigate } = useCollectionNavigation();
   const { afterClose } = dialog;
   useEffect(() => {
     afterClose.current = () => setQuery("");
@@ -35,6 +37,8 @@ export function SearchPanel({ dialog, input }: {
   const search = query.trim().toLowerCase();
   const results = search ? products.filter(({ title, player }) =>
     title.toLowerCase().includes(search) || player.toLowerCase().includes(search)) : [];
+  const collectionResults = search ? collections.filter(({ title }) => title.toLowerCase().includes(search)) : [];
+  const count = results.length + collectionResults.length;
 
   return (
     <dialog ref={dialog.ref} id="storefront-search" className="ego-dialog search-dialog" aria-label="Поиск"
@@ -66,11 +70,31 @@ export function SearchPanel({ dialog, input }: {
           </button>
         </div>
         <div className="search-results">
-          <p className={search && !results.length ? "search-empty" : "visually-hidden"} role="status">
-            {search && (results.length ? `Найдено: ${results.length}` : "Ничего не найдено")}
+          <p className={search && !count ? "search-empty" : "visually-hidden"} role="status">
+            {search && (count ? `Найдено: ${count}` : "Ничего не найдено")}
           </p>
-          {results.length > 0 && (
+          {count > 0 && (
             <ul aria-label="Результаты поиска">
+              {collectionResults.map((collection) => {
+                const url = collectionHref(collection.slug);
+                const cover = collectionProducts(collection.id).find(({ id }) => id === collection.coverProductId);
+                return (
+                  <li key={collection.id}>
+                    <a className="search-result search-collection-result" href={url} onClick={(event) => {
+                      if (!isSameTabClick(event)) return;
+                      event.preventDefault();
+                      dialog.close(() => navigate(url, "forward"));
+                    }}>
+                      {cover && <img src={cover.backThumbnail} alt="" width={54} height={58} />}
+                      <span className="shop-model">
+                        <span className="shop-title">{collection.title}</span>
+                        <span className="shop-player">Коллекция</span>
+                      </span>
+                      <ArrowUpRightIcon size={17} weight="light" aria-hidden="true" />
+                    </a>
+                  </li>
+                );
+              })}
               {results.map((product) => (
                 <li key={product.id}>
                   <a className="search-result" href={productHref(product.slug)} onClick={(event) => navigateToProduct(event, dialog)}>

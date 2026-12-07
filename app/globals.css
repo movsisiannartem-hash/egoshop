@@ -69,18 +69,18 @@ button:not(.product-slide):active { opacity: .68; }
   background: var(--background);
 }
 
-.signature:not([data-catalog-theme="black"]) .header[data-catalog-visible="true"],
+.header[data-catalog-visible="true"],
 .header[data-about-visible="true"],
-.signature:has(#about:target) .header[data-section-ready="false"],
-.product-page .header {
+.signature:has(:is(#catalog, #about):target) .header[data-section-ready="false"],
+:is(.product-page, .collection-page) .header {
   background: #fff;
   color: #000;
 }
 
-.signature:not([data-catalog-theme="black"]) .header[data-catalog-visible="true"] .header-wordmark,
+.header[data-catalog-visible="true"] .header-wordmark,
 .header[data-about-visible="true"] .header-wordmark,
-.signature:has(#about:target) .header[data-section-ready="false"] .header-wordmark,
-.product-page .header-wordmark {
+.signature:has(:is(#catalog, #about):target) .header[data-section-ready="false"] .header-wordmark,
+:is(.product-page, .collection-page) .header-wordmark {
   filter: brightness(0);
 }
 
@@ -95,7 +95,7 @@ button:not(.product-slide):active { opacity: .68; }
 }
 
 .header-home[data-visible="true"] { opacity: 1; }
-.signature:has(:is(#about, #contacts):target) .header[data-section-ready="false"] .header-home { opacity: 1; }
+.signature:has(:is(#catalog, #about, #contacts):target) .header[data-section-ready="false"] .header-home { opacity: 1; }
 .header-home:focus-visible { outline: 2px solid currentColor; outline-offset: -2px; }
 .header-wordmark { display: block; width: clamp(56px, 5.2vw, 76px); height: auto; }
 
@@ -114,6 +114,7 @@ button:not(.product-slide):active { opacity: .68; }
 .cart { gap: .36rem; font-size: .84375rem; font-weight: 500; }
 
 .hero-stage { display: flow-root; }
+.hero-stage > .about-ego { position: relative; z-index: 1; }
 
 .hero {
   --hero-catalog-gap: 44px;
@@ -130,7 +131,7 @@ button:not(.product-slide):active { opacity: .68; }
 .hero-composition { position: relative; }
 
 @media (prefers-reduced-motion: no-preference) {
-  .signature:not([data-catalog-theme="black"]) .hero {
+  .signature .hero {
     /* The catalog shares this sticky container and covers the stationary composition in document order. */
     position: sticky;
     inset-block-start: var(--header-height);
