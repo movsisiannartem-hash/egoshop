@@ -1,7 +1,7 @@
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import type { KeyboardEvent, MouseEvent, PointerEvent } from "react";
 import { flushSync } from "react-dom";
-import { initialProductIndex, products } from "../data/products";
+import { initialProductIndex, carouselProducts } from "../data/products";
 import type { Product } from "../data/products";
 import { CarouselControls } from "./CarouselControls";
 import { HeroBrandLogo } from "./HeroBrandLogo";
@@ -37,7 +37,7 @@ type Gesture = {
 const reducedMotion = () => window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
 function wrap(index: number) {
-  return (index + products.length) % products.length;
+  return (index + carouselProducts.length) % carouselProducts.length;
 }
 
 function positionFor(offset: number): SlidePosition {
@@ -64,12 +64,12 @@ export function ProductCarousel({ onSelect, onActiveChange }: {
 
   useLayoutEffect(() => {
     const active = readStorefrontEntry()?.active;
-    const index = products.findIndex(({ slug }) => slug === active);
+    const index = carouselProducts.findIndex(({ slug }) => slug === active);
     if (index >= 0) {
       current.current = index;
       setHeroTone(index);
       setActiveIndex(index);
-      onActiveChange(products[index]);
+      onActiveChange(carouselProducts[index]);
     }
   }, []);
 
@@ -100,7 +100,7 @@ export function ProductCarousel({ onSelect, onActiveChange }: {
 
   function setHeroTone(index: number) {
     const hero = stage.current?.closest<HTMLElement>(".signature");
-    const tone = products[index].heroTone;
+    const tone = carouselProducts[index].heroTone;
     if (hero && hero.dataset.heroTone !== tone) hero.dataset.heroTone = tone;
   }
 
@@ -110,7 +110,7 @@ export function ProductCarousel({ onSelect, onActiveChange }: {
     setHeroTone(index);
     flushSync(() => {
       setActiveIndex(index);
-      onActiveChange(products[index]);
+      onActiveChange(carouselProducts[index]);
     });
   }
 
@@ -367,7 +367,7 @@ export function ProductCarousel({ onSelect, onActiveChange }: {
       >
         <HeroBrandLogo />
         <div className="carousel-products">
-          {products.map((product, index) => {
+          {carouselProducts.map((product, index) => {
             const offset = wrap(index - activeIndex + 4) - 4;
             const position = positionFor(offset);
             return (
@@ -390,7 +390,7 @@ export function ProductCarousel({ onSelect, onActiveChange }: {
       </div>
       <CarouselControls onStep={step} />
       <p className="visually-hidden" aria-live="polite" aria-atomic="true">
-        {products[activeIndex].title} · {activeIndex + 1} из {products.length}
+        {carouselProducts[activeIndex].title} · {activeIndex + 1} из {carouselProducts.length}
       </p>
     </section>
   );

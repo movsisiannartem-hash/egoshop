@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { collections, initialProductIndex, productHref, products } from "../data/products";
+import { carouselProducts, collections, initialProductIndex, productHref } from "../data/products";
 import { AboutEgo } from "./AboutEgo";
 import { CollectionCTA } from "./CollectionCTA";
 import { CollectionLine } from "./CollectionLine";
@@ -14,7 +14,7 @@ import { rememberStorefrontEntry } from "./storefrontHistory";
 
 export function Hero() {
   useStorefrontArrival();
-  const [collectionId, setCollectionId] = useState(products[initialProductIndex]?.collectionId);
+  const [collectionId, setCollectionId] = useState(carouselProducts[initialProductIndex]?.collectionId);
   const collection = collections.find(({ id }) => id === collectionId);
 
   return (

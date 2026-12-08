@@ -104,9 +104,11 @@ const collectionRegistry: readonly Collection[] = [
 
 export const collections = collectionRegistry.filter(({ published }) => published).sort((a, b) => a.order - b.order);
 export const products = inventory.filter(({ collectionId }) => collections.some(({ id }) => id === collectionId));
+const carouselToneOrder: readonly HeroTone[] = ["black", "graphite", "green"];
+export const carouselProducts = carouselToneOrder.flatMap((tone) => products.filter(({ heroTone }) => heroTone === tone));
 export const collectionProducts = (id: string) => products.filter(({ collectionId }) => collectionId === id);
 export const collectionAnchor = (slug: string) => `collection-${slug}`;
 export const collectionHref = (slug: string) => `${storefrontHome}collections/${slug}/`;
 export const catalogHref = `${storefrontHome}catalog/`;
 
-export const initialProductIndex = Math.max(0, products.findIndex(({ slug }) => slug === "born-to-win"));
+export const initialProductIndex = Math.max(0, carouselProducts.findIndex(({ slug }) => slug === "born-to-win"));
