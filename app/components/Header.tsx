@@ -3,12 +3,12 @@
 import { MagnifyingGlassIcon, ToteSimpleIcon, UserIcon } from "@phosphor-icons/react";
 import { useEffect, useRef, useState } from "react";
 import { useCartQuantity } from "../data/cart";
-import { storefrontHome } from "../data/products";
+import { catalogHref, storefrontHome } from "../data/products";
 import { HeroBrandLogo } from "./HeroBrandLogo";
 import { CartPanel, SearchPanel } from "./ShopPanels";
 import { StorefrontNavigation } from "./StorefrontNavigation";
-import { isSameTabClick, scrollToCatalogAfterMenu, scrollToSectionAfterMenu, scrollToTop } from "./storefrontScroll";
-import type { StorefrontSection } from "./storefrontScroll";
+import { isSameTabClick, scrollToSection, scrollToSectionAfterMenu, scrollToTop } from "./storefrontScroll";
+import type { StorefrontDestination, StorefrontSection } from "./storefrontScroll";
 import { useStorefrontDialog } from "./useStorefrontDialog";
 import { useCollectionNavigation } from "./collectionNavigation";
 
@@ -16,7 +16,12 @@ type HeaderSection = "hero" | StorefrontSection;
 
 const sectionHash = (section: StorefrontSection) => `#${section}`;
 const homeSection = (section: StorefrontSection) => `${storefrontHome}${sectionHash(section)}`;
-export function Header({ productPage: innerPage = false }: { productPage?: boolean }) {
+export function Header({ productPage = false, collectionPage = false, allProducts = false }: {
+  productPage?: boolean;
+  collectionPage?: boolean;
+  allProducts?: boolean;
+}) {
+  const innerPage = productPage || collectionPage;
   const { navigate } = useCollectionNavigation();
   const header = useRef<HTMLElement>(null);
   const [section, setSection] = useState<HeaderSection | null>(null);
@@ -100,11 +105,33 @@ export function Header({ productPage: innerPage = false }: { productPage?: boole
     };
   }, [innerPage]);
 
+  function destination(target: StorefrontDestination) {
+    if (target === "catalog") return allProducts ? "#catalog-products" : catalogHref;
+    if (target === "contacts" && collectionPage) return "#contacts";
+    const section = target === "collections" ? "catalog" : target;
+    return innerPage ? homeSection(section) : sectionHash(section);
+  }
+
+  function goToCatalog() {
+    if (allProducts) scrollToSection("catalog-products");
+    else navigate(catalogHref, "forward");
+  }
+
+  function onSection(target: StorefrontDestination) {
+    if (target === "catalog") {
+      goToCatalog();
+    } else {
+      const section = target === "collections" ? "catalog" : target;
+      const href = destination(target);
+      if (href.startsWith("#")) scrollToSectionAfterMenu(section);
+      else navigate(href);
+    }
+  }
+
   return (
     <header ref={header} className="header" data-catalog-visible={section === "catalog"} data-about-visible={section === "about"}
       data-section-ready={innerPage || section !== null}>
-      <StorefrontNavigation sectionHref={innerPage ? homeSection : sectionHash}
-        onSection={innerPage ? (target) => navigate(homeSection(target)) : scrollToSectionAfterMenu} />
+      <StorefrontNavigation sectionHref={destination} onSection={onSection} />
       <a className="header-home" href={innerPage ? storefrontHome : "#top"} inert={!showWordmark} data-visible={showWordmark}
         aria-label="EGO — в начало страницы" onClick={(event) => {
           if (!isSameTabClick(event)) return;
@@ -129,8 +156,7 @@ export function Header({ productPage: innerPage = false }: { productPage?: boole
         </button>
       </div>
       <SearchPanel dialog={search} input={searchInput} />
-      <CartPanel dialog={cart} catalogHref={innerPage ? homeSection("catalog") : "#catalog"}
-        onCatalog={innerPage ? () => navigate(homeSection("catalog")) : scrollToCatalogAfterMenu} />
+      <CartPanel dialog={cart} catalogHref={destination("catalog")} onCatalog={goToCatalog} />
     </header>
   );
 }

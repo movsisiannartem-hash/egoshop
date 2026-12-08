@@ -18,7 +18,7 @@ function navigateToProduct(event: MouseEvent<HTMLAnchorElement>, dialog: Storefr
   event.preventDefault();
   const url = event.currentTarget.href;
   dialog.close(() => {
-    if (document.querySelector(".signature")) rememberStorefrontEntry();
+    if (document.querySelector(".signature, .collection-page")) rememberStorefrontEntry();
     window.location.assign(url);
   });
 }
@@ -83,7 +83,7 @@ export function SearchPanel({ dialog, input }: {
                     <a className="search-result search-collection-result" href={url} onClick={(event) => {
                       if (!isSameTabClick(event)) return;
                       event.preventDefault();
-                      dialog.close(() => navigate(url));
+                      dialog.close(() => navigate(url, "forward"));
                     }}>
                       {cover && <img src={cover.backThumbnail} alt="" width={54} height={54} />}
                       <span className="shop-model">

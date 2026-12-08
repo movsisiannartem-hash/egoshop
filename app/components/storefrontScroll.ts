@@ -3,12 +3,14 @@ import { rememberStorefrontEntry } from "./storefrontHistory";
 
 export const primaryNavigation = [
   { title: "Главная", action: "top" },
+  { title: "Коллекции", action: "collections" },
   { title: "Каталог", action: "catalog" },
   { title: "О бренде", action: "about" },
   { title: "Контакты", action: "contacts" },
 ] as const;
 
-export type StorefrontSection = (typeof primaryNavigation)[number]["action"];
+export type StorefrontDestination = (typeof primaryNavigation)[number]["action"];
+export type StorefrontSection = Exclude<StorefrontDestination, "collections">;
 
 let pendingSectionScroll = 0;
 let finishSmoothScroll: (() => void) | undefined;
@@ -94,9 +96,6 @@ export function scrollToSectionAfterMenu(id: StorefrontSection) {
     });
   });
 }
-
-export const scrollToCatalog = () => scrollToSection("catalog");
-export const scrollToCatalogAfterMenu = () => scrollToSectionAfterMenu("catalog");
 
 export function scrollToTop() {
   cancelAnimationFrame(pendingSectionScroll);

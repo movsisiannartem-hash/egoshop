@@ -1,12 +1,14 @@
 .catalog {
-  --catalog-inset: clamp(14px, 4vw, 64px);
+  --catalog-inset: clamp(40px, 4vw, 64px);
   --catalog-column-gap: clamp(24px, 3vw, 36px);
   --catalog-top: clamp(24px, 3vw, 36px);
   --catalog-scale: 1.12;
   --catalog-player-color: #777;
   margin-inline: auto;
-  padding-inline: var(--catalog-inset);
+  padding-inline: max(var(--catalog-inset), env(safe-area-inset-left))
+    max(var(--catalog-inset), env(safe-area-inset-right));
   padding-block: var(--catalog-top) 88px;
+  scroll-margin-block-start: var(--header-height);
 }
 
 .catalog-grid {
@@ -110,7 +112,7 @@
 
 @media (width < 720px) {
   .catalog {
-    --catalog-inset: 0px;
+    --catalog-inset: clamp(20px, 5.75vw, 28px);
     --catalog-top: 28px;
     padding-block-end: 72px;
   }

@@ -1,16 +1,18 @@
+import Link from "next/link";
 import { ArrowUpRightIcon } from "@phosphor-icons/react";
+import { collectionHref, storefrontHome } from "../data/products";
+import { useCollectionNavigation } from "./collectionNavigation";
 
-import { isSameTabClick, scrollToCatalog } from "./storefrontScroll";
-
-export function CollectionCTA() {
+export function CollectionCTA({ slug }: { slug: string }) {
+  const { navigate } = useCollectionNavigation();
+  const url = collectionHref(slug);
   return (
-    <a className="collection-cta" href="#catalog" onClick={(event) => {
-      if (!isSameTabClick(event)) return;
+    <Link className="collection-cta" href={url.slice(storefrontHome.length - 1)} onNavigate={(event) => {
       event.preventDefault();
-      scrollToCatalog();
+      navigate(url, "forward");
     }}>
-      Все коллекции
+      Вся коллекция
       <ArrowUpRightIcon weight="light" aria-hidden="true" />
-    </a>
+    </Link>
   );
 }

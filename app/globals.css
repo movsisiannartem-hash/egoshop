@@ -39,12 +39,12 @@ button {
 button:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
 button:not(.product-slide):active { opacity: .68; }
 
-:is(.signature, .product-page) {
+:is(.signature, .product-page, .collection-page) {
   --storefront-viewport: max(100vh, var(--storefront-viewport-floor, 0px));
 }
 
 @supports (height: 100lvh) {
-  :is(.signature, .product-page) {
+  :is(.signature, .product-page, .collection-page) {
     --storefront-viewport: max(100lvh, var(--storefront-viewport-floor, 0px));
   }
 }
@@ -73,7 +73,7 @@ button:not(.product-slide):active { opacity: .68; }
 .header[data-catalog-visible="true"],
 .header[data-about-visible="true"],
 .signature:has(:is(#catalog, #about, .collection-row):target) .header[data-section-ready="false"],
-.product-page .header {
+:is(.product-page, .collection-page) .header {
   background: #fff;
   color: #000;
 }
@@ -81,7 +81,7 @@ button:not(.product-slide):active { opacity: .68; }
 .header[data-catalog-visible="true"] .header-wordmark,
 .header[data-about-visible="true"] .header-wordmark,
 .signature:has(:is(#catalog, #about, .collection-row):target) .header[data-section-ready="false"] .header-wordmark,
-.product-page .header-wordmark {
+:is(.product-page, .collection-page) .header-wordmark {
   filter: brightness(0);
 }
 
@@ -114,7 +114,13 @@ button:not(.product-slide):active { opacity: .68; }
 .header-tools svg { width: clamp(21px, 1.85vw, 34px); height: auto; }
 .cart { gap: .36rem; font-size: .84375rem; font-weight: 500; }
 
-.hero-stage { display: flow-root; }
+.hero-stage {
+  display: flow-root;
+  background-color: var(--hero-color, #000);
+}
+
+.signature[data-hero-tone="graphite"] { --hero-color: #353535; }
+.signature[data-hero-tone="green"] { --hero-color: #10271e; }
 .hero-stage > .about-ego { position: relative; z-index: 1; }
 
 .hero {
@@ -132,6 +138,8 @@ button:not(.product-slide):active { opacity: .68; }
 .hero-composition { position: relative; }
 
 @media (prefers-reduced-motion: no-preference) {
+  .hero-stage { transition: background-color 600ms var(--ease-out); }
+
   .signature .hero {
     /* The catalog shares this sticky container and covers the stationary composition in document order. */
     position: sticky;

@@ -1,6 +1,7 @@
 "use client";
 
-import { productHref } from "../data/products";
+import { useState } from "react";
+import { collections, initialProductIndex, productHref, products } from "../data/products";
 import { AboutEgo } from "./AboutEgo";
 import { CollectionCTA } from "./CollectionCTA";
 import { CollectionLine } from "./CollectionLine";
@@ -13,6 +14,8 @@ import { rememberStorefrontEntry } from "./storefrontHistory";
 
 export function Hero() {
   useStorefrontArrival();
+  const [collectionId, setCollectionId] = useState(products[initialProductIndex]?.collectionId);
+  const collection = collections.find(({ id }) => id === collectionId);
 
   return (
     <div className="signature" id="top" suppressHydrationWarning>
@@ -30,13 +33,13 @@ export function Hero() {
           }
         }}>
           <div className="hero-composition">
-            <ProductCarousel onSelect={({ slug }) => {
+            <ProductCarousel onActiveChange={({ collectionId }) => setCollectionId(collectionId)} onSelect={({ slug }) => {
               rememberStorefrontEntry();
               window.location.assign(productHref(slug));
             }} />
             <div className="hero-footer">
-              <h1 id="signature-title" lang="en" tabIndex={-1}>Counter-Strike Collection</h1>
-              <CollectionCTA />
+              <h1 id="signature-title" lang="en" tabIndex={-1}>{collection?.title}</h1>
+              {collection && <CollectionCTA slug={collection.slug} />}
             </div>
           </div>
         </section>

@@ -1,45 +1,24 @@
 "use client";
 
 /* eslint-disable @next/next/no-img-element -- the cover uses the existing responsive storefront assets. */
+import Link from "next/link";
 import { ArrowUpRightIcon } from "@phosphor-icons/react";
-import { useEffect, useLayoutEffect, useRef, useState } from "react";
-import { CatalogGrid } from "../catalog/CatalogGrid";
-import { collectionAnchor, collectionProducts, collections } from "../data/products";
-import { collectionAtHash, collectionLocationEvent } from "./collectionNavigation";
+import { useEffect, useRef } from "react";
+import { collectionAnchor, collectionHref, collectionProducts, collections, storefrontHome } from "../data/products";
+import { useCollectionNavigation } from "./collectionNavigation";
 
 const collectionEntries = collections.map((collection) => {
   const products = collectionProducts(collection.id);
-  return { collection, products, cover: products.find(({ id }) => id === collection.coverProductId) };
+  const preview = collection.previewProductIds.flatMap((id) => {
+    const product = products.find((entry) => entry.id === id);
+    return product ? [product] : [];
+  });
+  return { collection, preview };
 });
 
 export function CollectionLine() {
   const section = useRef<HTMLElement>(null);
-  const [open, setOpen] = useState<string | null>(null);
-  const [mounted, setMounted] = useState<string[]>([]);
-  const [animate, setAnimate] = useState(false);
-
-  function show(slug: string | null, withMotion: boolean) {
-    setOpen(slug);
-    setAnimate(withMotion);
-    if (slug) setMounted((previous) => previous.includes(slug) ? previous : [...previous, slug]);
-  }
-
-  useLayoutEffect(() => {
-    const restore = () => {
-      const slug = history.state?.egoOpenCollection;
-      show(slug === undefined ? collectionAtHash() ?? null : slug, false);
-    };
-    const openFromNavigation = () => show(collectionAtHash() ?? null, true);
-    restore();
-    window.addEventListener("popstate", restore);
-    window.addEventListener("hashchange", restore);
-    window.addEventListener(collectionLocationEvent, openFromNavigation);
-    return () => {
-      window.removeEventListener("popstate", restore);
-      window.removeEventListener("hashchange", restore);
-      window.removeEventListener(collectionLocationEvent, openFromNavigation);
-    };
-  }, []);
+  const { navigate } = useCollectionNavigation();
 
   useEffect(() => {
     if (!("IntersectionObserver" in window) || !matchMedia("(prefers-reduced-motion: no-preference)").matches) return;
@@ -64,41 +43,31 @@ export function CollectionLine() {
       <div className="collection-line-inner">
         <h2 id="collections-title">Коллекции</h2>
         <ul className="collection-line-list">
-          {collectionEntries.map(({ collection, products, cover }) => {
+          {collectionEntries.map(({ collection, preview }) => {
             const split = collection.title.lastIndexOf(" ");
-            const id = collectionAnchor(collection.slug);
-            const expanded = open === collection.slug;
+            const url = collectionHref(collection.slug);
             return (
               <li key={collection.id}>
-                <button id={id} type="button" className="collection-row" aria-expanded={expanded}
-                  aria-controls={`${id}-products`} onClick={() => {
-                    const slug = expanded ? null : collection.slug;
-                    history.replaceState({ ...history.state, egoOpenCollection: slug }, "");
-                    show(slug, true);
+                <Link id={collectionAnchor(collection.slug)} className="collection-row" href={url.slice(storefrontHome.length - 1)}
+                  onNavigate={(event) => {
+                    event.preventDefault();
+                    navigate(url, "forward");
                   }}>
-                  {cover && (
-                    <span className="collection-row-media">
-                      <img className="collection-row-cover" src={cover.mediumImage}
-                        srcSet={`${cover.smallImage} 640w, ${cover.mediumImage} 960w, ${cover.image} 1280w, ${cover.largeImage} 1920w`}
-                        sizes="(width < 720px) 185vw, (width < 1280px) 110vw, 1280px" width={1280} height={1280}
-                        loading="lazy" decoding="async" alt="" />
+                  <span className="collection-row-media">
+                    <span className="collection-preview">
+                      {preview.map((product) => (
+                        <img key={product.id} className="collection-preview-photo" src={product.smallImage}
+                          srcSet={`${product.smallImage} 640w, ${product.mediumImage} 960w`}
+                          sizes="(width < 720px) 48vw, 320px" width={640} height={640}
+                          loading="lazy" decoding="async" alt="" />
+                      ))}
                     </span>
-                  )}
+                  </span>
                   <strong className="collection-row-title" lang="en">
                     {split < 0 ? collection.title : <>{collection.title.slice(0, split)}<br />{collection.title.slice(split + 1)}</>}
                   </strong>
                   <ArrowUpRightIcon className="collection-row-arrow" weight="light" aria-hidden="true" />
-                </button>
-                <div id={`${id}-products`} className="collection-products-panel"
-                  data-expanded={expanded} data-animate={animate} inert={!expanded}>
-                  <div className="collection-products-clip">
-                    {mounted.includes(collection.slug) && (
-                      <section className="catalog" aria-label={collection.title}>
-                        <CatalogGrid products={products} />
-                      </section>
-                    )}
-                  </div>
-                </div>
+                </Link>
               </li>
             );
           })}

@@ -1,11 +1,9 @@
-import { ArrowUpRightIcon, UserIcon } from "@phosphor-icons/react";
-import { Fragment, useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
+import { UserIcon } from "@phosphor-icons/react";
+import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
 import type { KeyboardEvent, MouseEvent } from "react";
 import { HeroBrandLogo } from "./HeroBrandLogo";
-import { collectionHref, collections } from "../data/products";
-import { useCollectionNavigation } from "./collectionNavigation";
 import { isSameTabClick, lockPage, primaryNavigation } from "./storefrontScroll";
-import type { StorefrontSection } from "./storefrontScroll";
+import type { StorefrontDestination } from "./storefrontScroll";
 
 const panelLayout = "(min-width: 960px)";
 
@@ -24,12 +22,10 @@ function NavigationIcon() {
 }
 
 export function StorefrontNavigation({ sectionHref, onSection }: {
-  sectionHref: (section: StorefrontSection) => string;
-  onSection: (section: StorefrontSection) => void;
+  sectionHref: (section: StorefrontDestination) => string;
+  onSection: (section: StorefrontDestination) => void;
 }) {
   const [isOpen, setOpen] = useState(false);
-  const [expanded, setExpanded] = useState(false);
-  const { navigate } = useCollectionNavigation();
   const trigger = useRef<HTMLButtonElement>(null);
   const toggle = useRef<HTMLButtonElement>(null);
   const dialog = useRef<HTMLDialogElement>(null);
@@ -42,7 +38,6 @@ export function StorefrontNavigation({ sectionHref, onSection }: {
     dialog.current?.close();
     unlockPage.current?.();
     unlockPage.current = null;
-    setExpanded(false);
     if (afterClose.current) {
       const callback = afterClose.current;
       afterClose.current = null;
@@ -107,7 +102,7 @@ export function StorefrontNavigation({ sectionHref, onSection }: {
     }
     const first = toggle.current;
     const last = event.currentTarget.querySelectorAll<HTMLElement>(
-      ".storefront-nav-primary > a[href], .collection-menu-toggle, .collection-menu-list:not([inert]) a[href]",
+      ".storefront-nav-primary > a[href]",
     );
     if (event.shiftKey && document.activeElement === first) {
       event.preventDefault();
@@ -155,39 +150,11 @@ export function StorefrontNavigation({ sectionHref, onSection }: {
           <div className="storefront-nav-body">
             <nav className="storefront-nav-primary" aria-label="Основная навигация">
               {primaryNavigation.map(({ title, action }) => (
-                <Fragment key={action}>
-                  {action === "catalog" && (
-                    <div className="collection-menu-group">
-                      <button className="collection-menu-toggle" type="button" aria-expanded={expanded}
-                        aria-controls="storefront-collections" onClick={() => setExpanded(!expanded)}>
-                        Коллекции <span className="collection-menu-icon" aria-hidden="true" />
-                      </button>
-                      <div className="collection-menu-list" id="storefront-collections" inert={!expanded}>
-                        <ul>
-                          {collections.map((collection) => {
-                            const url = collectionHref(collection.slug);
-                            return (
-                              <li key={collection.id}>
-                                <a href={url} onClick={(event) => {
-                                  if (!isSameTabClick(event)) return;
-                                  event.preventDefault();
-                                  closeForNavigation(() => navigate(url));
-                                }}>
-                                  {collection.title} <ArrowUpRightIcon size={16} weight="light" aria-hidden="true" />
-                                </a>
-                              </li>
-                            );
-                          })}
-                        </ul>
-                      </div>
-                    </div>
-                  )}
-                  <a href={sectionHref(action)} onClick={(event) => {
-                    if (!isSameTabClick(event)) return;
-                    event.preventDefault();
-                    closeForNavigation(() => onSection(action));
-                  }}>{title}</a>
-                </Fragment>
+                <a key={action} href={sectionHref(action)} onClick={(event) => {
+                  if (!isSameTabClick(event)) return;
+                  event.preventDefault();
+                  closeForNavigation(() => onSection(action));
+                }}>{title}</a>
               ))}
             </nav>
             <nav className="storefront-nav-secondary" aria-label="Дополнительная навигация">

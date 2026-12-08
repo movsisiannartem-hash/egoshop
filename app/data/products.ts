@@ -1,9 +1,12 @@
 export const shirtSizes = ["XS", "S", "M", "L", "XL", "XXL", "3XL", "4XL", "5XL", "6XL"] as const;
 export type ShirtSize = (typeof shirtSizes)[number];
 
+export type HeroTone = "black" | "graphite" | "green";
+
 export type Product = Readonly<{
   id: string;
   collectionId: string;
+  heroTone: HeroTone;
   title: string;
   image: string;
   smallImage: string;
@@ -41,10 +44,11 @@ export function productHref(slug: string) {
 
 const counterStrikeId = "counter-strike";
 
-function shirt(collectionId: string, id: string, title: string, slug: string, player: string): Product {
+function shirt(collectionId: string, id: string, title: string, slug: string, player: string, heroTone: HeroTone): Product {
   return {
     id,
     collectionId,
+    heroTone,
     title,
     player,
     price: 2000,
@@ -63,15 +67,15 @@ function shirt(collectionId: string, id: string, title: string, slug: string, pl
 }
 
 const inventory = [
-  shirt(counterStrikeId, "fut9", "BORN TO WIN", "born-to-win", "s1mple"),
-  shirt(counterStrikeId, "fut4", "PROVE BY ACTIONS", "prove-by-actions", "kyousuke"),
-  shirt(counterStrikeId, "fut3", "BUT ONE DAY", "but-one-day", "m0NESY"),
-  shirt(counterStrikeId, "fut6", "NO COMMENTS", "no-comments", "zont1x"),
-  shirt(counterStrikeId, "fut7", "WATCH DEMO", "watch-demo", "deko"),
-  shirt(counterStrikeId, "fut5", "I JUST F**KING DESTROYED THEM", "destroyed-them", "donk"),
-  shirt(counterStrikeId, "fut8", "LIMITLESS POTENTIAL", "limitless-potential", "molodoy"),
-  shirt(counterStrikeId, "fut1", "WORDS / ACTIONS", "words-actions", "kyousuke"),
-  shirt(counterStrikeId, "fut2", "BORN TO SHINE", "born-to-shine", "m0NESY"),
+  shirt(counterStrikeId, "fut9", "BORN TO WIN", "born-to-win", "s1mple", "black"),
+  shirt(counterStrikeId, "fut4", "PROVE BY ACTIONS", "prove-by-actions", "kyousuke", "green"),
+  shirt(counterStrikeId, "fut3", "BUT ONE DAY", "but-one-day", "m0NESY", "green"),
+  shirt(counterStrikeId, "fut6", "NO COMMENTS", "no-comments", "zont1x", "graphite"),
+  shirt(counterStrikeId, "fut7", "WATCH DEMO", "watch-demo", "deko", "black"),
+  shirt(counterStrikeId, "fut5", "I JUST F**KING DESTROYED THEM", "destroyed-them", "donk", "graphite"),
+  shirt(counterStrikeId, "fut8", "LIMITLESS POTENTIAL", "limitless-potential", "molodoy", "black"),
+  shirt(counterStrikeId, "fut1", "WORDS / ACTIONS", "words-actions", "kyousuke", "green"),
+  shirt(counterStrikeId, "fut2", "BORN TO SHINE", "born-to-shine", "m0NESY", "green"),
 ] as const;
 
 type Collection = Readonly<{
@@ -79,6 +83,7 @@ type Collection = Readonly<{
   slug: string;
   title: string;
   coverProductId: string;
+  previewProductIds: readonly string[];
   published: boolean;
   order: number;
   description?: string;
@@ -91,6 +96,7 @@ const collectionRegistry: readonly Collection[] = [
     slug: "counter-strike",
     title: "Counter-Strike Collection",
     coverProductId: "fut9",
+    previewProductIds: ["fut9", "fut7", "fut8"],
     published: true,
     order: 1,
   },
@@ -100,6 +106,7 @@ export const collections = collectionRegistry.filter(({ published }) => publishe
 export const products = inventory.filter(({ collectionId }) => collections.some(({ id }) => id === collectionId));
 export const collectionProducts = (id: string) => products.filter(({ collectionId }) => collectionId === id);
 export const collectionAnchor = (slug: string) => `collection-${slug}`;
-export const collectionHref = (slug: string) => `${storefrontHome}#${collectionAnchor(slug)}`;
+export const collectionHref = (slug: string) => `${storefrontHome}collections/${slug}/`;
+export const catalogHref = `${storefrontHome}catalog/`;
 
-export const initialProductIndex = Math.max(0, products.findIndex(({ slug }) => slug === "prove-by-actions"));
+export const initialProductIndex = Math.max(0, products.findIndex(({ slug }) => slug === "born-to-win"));

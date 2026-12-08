@@ -1,7 +1,8 @@
 import type { Viewport } from "next";
 import { notFound } from "next/navigation";
-import { collectionAnchor, collectionHref, collections } from "../../data/products";
+import { collectionProducts, collections } from "../../data/products";
 import { siteMetadata } from "../../data/siteMetadata";
+import { PureCatalog } from "../PureCatalog";
 
 type PageProps = { params: Promise<{ slug: string }> };
 export const dynamicParams = false;
@@ -21,16 +22,10 @@ async function resolveCollection({ params }: PageProps) {
 export async function generateMetadata(props: PageProps) {
   const { title, description, seo, slug } = await resolveCollection(props);
   return siteMetadata(seo?.title ?? `${title} | EGO`, seo?.description ?? description ?? `${title} — коллекция EGO.`,
-    `#${collectionAnchor(slug)}`);
+    `collections/${slug}/`);
 }
 
-export default async function CollectionRedirect(props: PageProps) {
-  const { slug, title } = await resolveCollection(props);
-  const href = collectionHref(slug);
-  return (
-    <main>
-      <meta httpEquiv="refresh" content={`0; url=${href}`} />
-      <a href={href}>{title}</a>
-    </main>
-  );
+export default async function CollectionPage(props: PageProps) {
+  const collection = await resolveCollection(props);
+  return <PureCatalog key={collection.slug} title={collection.title} products={collectionProducts(collection.id)} />;
 }

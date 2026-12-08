@@ -47,8 +47,12 @@ function positionFor(offset: number): SlidePosition {
   return offset < 0 ? "offstage-left" : "offstage-right";
 }
 
-export function ProductCarousel({ onSelect }: { onSelect: (product: Product) => void }) {
+export function ProductCarousel({ onSelect, onActiveChange }: {
+  onSelect: (product: Product) => void;
+  onActiveChange: (product: Product) => void;
+}) {
   const [activeIndex, setActiveIndex] = useState(initialProductIndex);
+  const current = useRef(initialProductIndex);
   const stage = useRef<HTMLDivElement>(null);
   const gesture = useRef<Gesture | null>(null);
   const pendingFrame = useRef(0);
@@ -61,7 +65,12 @@ export function ProductCarousel({ onSelect }: { onSelect: (product: Product) => 
   useLayoutEffect(() => {
     const active = readStorefrontEntry()?.active;
     const index = products.findIndex(({ slug }) => slug === active);
-    if (index >= 0) setActiveIndex(index);
+    if (index >= 0) {
+      current.current = index;
+      setHeroTone(index);
+      setActiveIndex(index);
+      onActiveChange(products[index]);
+    }
   }, []);
 
   useEffect(() => {
@@ -89,8 +98,20 @@ export function ProductCarousel({ onSelect }: { onSelect: (product: Product) => 
     loadingStep.current = null;
   }, []);
 
+  function setHeroTone(index: number) {
+    const hero = stage.current?.closest<HTMLElement>(".signature");
+    const tone = products[index].heroTone;
+    if (hero && hero.dataset.heroTone !== tone) hero.dataset.heroTone = tone;
+  }
+
   function commit(direction: Direction) {
-    flushSync(() => setActiveIndex((index) => wrap(index + direction)));
+    const index = wrap(current.current + direction);
+    current.current = index;
+    setHeroTone(index);
+    flushSync(() => {
+      setActiveIndex(index);
+      onActiveChange(products[index]);
+    });
   }
 
   function settle(scenes: Scenes, direction: Direction, progress: number, advance: boolean) {
@@ -98,6 +119,7 @@ export function ProductCarousel({ onSelect }: { onSelect: (product: Product) => 
     const end = advance ? 1 : 0;
     const run: Transition = { scenes, direction, advance, animations: [] };
     transition.current = run;
+    setHeroTone(advance ? wrap(current.current + direction) : current.current);
 
     function finish() {
       if (transition.current !== run) return;

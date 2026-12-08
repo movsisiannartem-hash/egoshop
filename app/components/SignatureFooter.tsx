@@ -1,11 +1,14 @@
 "use client";
 
+import Link from "next/link";
 import { ArrowUpRightIcon } from "@phosphor-icons/react";
 import { useEffect, useRef } from "react";
 import { footerContent } from "../data/footer";
 import type { FooterDestination } from "../data/footer";
 import { HeroBrandLogo } from "./HeroBrandLogo";
-import { isSameTabClick, scrollToCatalog } from "./storefrontScroll";
+import { catalogHref, storefrontHome } from "../data/products";
+import { useCollectionNavigation } from "./collectionNavigation";
+import { scrollToSection } from "./storefrontScroll";
 import "./signature-footer.css";
 
 function FooterLink({ label, href, arrow }: FooterDestination) {
@@ -15,7 +18,8 @@ function FooterLink({ label, href, arrow }: FooterDestination) {
     : <span className="signature-footer-link">{contents}</span>;
 }
 
-export function SignatureFooter() {
+export function SignatureFooter({ allProducts = false }: { allProducts?: boolean }) {
+  const { navigate } = useCollectionNavigation();
   const ref = useRef<HTMLElement>(null);
 
   useEffect(() => {
@@ -53,11 +57,14 @@ export function SignatureFooter() {
           </div>
           <nav className="signature-footer-nav" aria-label="Навигация в футере" data-signature-reveal>
             <ul className="signature-footer-links" data-signature-item>
-              <li><a className="signature-footer-link" href="#catalog" onClick={(event) => {
-                if (!isSameTabClick(event)) return;
-                event.preventDefault();
-                scrollToCatalog();
-              }}>Каталог</a></li>
+              <li>
+                <Link className="signature-footer-link" href={allProducts ? "#catalog-products" : catalogHref.slice(storefrontHome.length - 1)}
+                  onNavigate={(event) => {
+                    event.preventDefault();
+                    if (allProducts) scrollToSection("catalog-products");
+                    else navigate(catalogHref, "forward");
+                  }}>Каталог</Link>
+              </li>
               <li><FooterLink {...footerContent.delivery} /></li>
               <li><FooterLink {...footerContent.contactAction} /></li>
             </ul>
