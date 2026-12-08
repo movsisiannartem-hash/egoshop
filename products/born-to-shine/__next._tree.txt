@@ -1,7 +1,7 @@
-:HL["/egoshop/_next/static/css/f84a10455fa09516.css","style"]
+:HL["/egoshop/_next/static/css/4be9507bd12ad2b4.css","style"]
 :HL["/egoshop/_next/static/css/c54293e774c37509.css","style"]
 :HL["/egoshop/_next/static/css/6cfdec517b0d9d77.css","style"]
 3:[["children",{"s":"__PAGE__","h":160}]]
 2:[["children",{"s":{"n":"slug","t":"d","k":"born-to-shine","s":[]},"h":65632,"c":"$Q3"}]]
 1:[["children",{"s":"products","h":131168,"c":"$Q2"}]]
-0:{"b":"Wj7_DXeGV3NKdxaTJFK62","t":{"t":{"s":"","h":131152,"c":"$Q1"}}}
+0:{"b":"mYZ_JnKF9tQXG75ast5iU","t":{"t":{"s":"","h":131152,"c":"$Q1"}}}
