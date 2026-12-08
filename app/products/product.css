@@ -54,6 +54,8 @@ html:has(.product-page) { background: #fff; color-scheme: light; }
   mix-blend-mode: plus-lighter;
 }
 
+.product-photo[data-garment="true"], .product-preview { transform: scale(var(--garment-display-scale)); }
+
 .product-photo[data-active="true"],
 .product-preview[data-active="true"] { opacity: 1; }
 

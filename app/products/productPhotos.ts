@@ -16,11 +16,11 @@ export function productPhotos(product: Product): ProductPhoto[] {
     {
       src: product.image,
       srcSet: `${product.smallImage} 640w, ${product.mediumImage} 960w, ${product.image} 1280w, ${product.largeImage} 1920w`,
-      detail: `${storefrontHome}signature/${product.slug}-detail.webp`,
+      detail: product.backOriginal,
       thumbnail: product.backThumbnail,
       label: "Вид сзади",
     },
-    { src: product.frontImage, detail: `${storefrontHome}signature/ego-front-detail.webp`, thumbnail: product.frontThumbnail, label: "Вид спереди" },
+    { src: product.frontImage, detail: product.frontOriginal, thumbnail: product.frontThumbnail, label: "Вид спереди" },
     { src: sizeChartImage, detail: sizeChartImage, thumbnail: `${storefrontHome}signature/size-chart-thumb.webp`, label: "Размерная сетка" },
     ...(product.additionalPhotos ?? []).map((photo) => ({ ...photo, detail: photo.src })),
   ];

@@ -67,7 +67,7 @@ function scrollWindow(top: number) {
   window.scrollTo({ top, behavior: "smooth" });
 }
 
-function scrollToSection(id: StorefrontSection) {
+export function scrollToSection(id: string) {
   cancelAnimationFrame(pendingSectionScroll);
   const section = document.getElementById(id);
   if (!section) return;

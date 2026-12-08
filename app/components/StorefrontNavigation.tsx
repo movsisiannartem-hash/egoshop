@@ -1,9 +1,8 @@
 import { ArrowUpRightIcon, UserIcon } from "@phosphor-icons/react";
-import Link from "next/link";
 import { Fragment, useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
 import type { KeyboardEvent, MouseEvent } from "react";
 import { HeroBrandLogo } from "./HeroBrandLogo";
-import { collectionHref, collections, storefrontHome } from "../data/products";
+import { collectionHref, collections } from "../data/products";
 import { useCollectionNavigation } from "./collectionNavigation";
 import { isSameTabClick, lockPage, primaryNavigation } from "./storefrontScroll";
 import type { StorefrontSection } from "./storefrontScroll";
@@ -169,12 +168,13 @@ export function StorefrontNavigation({ sectionHref, onSection }: {
                             const url = collectionHref(collection.slug);
                             return (
                               <li key={collection.id}>
-                                <Link href={url.slice(storefrontHome.length - 1)} onNavigate={(event) => {
+                                <a href={url} onClick={(event) => {
+                                  if (!isSameTabClick(event)) return;
                                   event.preventDefault();
-                                  closeForNavigation(() => navigate(url, "forward"));
+                                  closeForNavigation(() => navigate(url));
                                 }}>
                                   {collection.title} <ArrowUpRightIcon size={16} weight="light" aria-hidden="true" />
-                                </Link>
+                                </a>
                               </li>
                             );
                           })}

@@ -2,7 +2,7 @@ import { readFile } from "node:fs/promises";
 import { join } from "node:path";
 import type { Metadata, Viewport } from "next";
 import { notFound } from "next/navigation";
-import { products } from "../../data/products";
+import { products, storefrontHome } from "../../data/products";
 import { siteMetadata } from "../../data/siteMetadata";
 import { Header } from "../../components/Header";
 import { ProductDetails } from "../ProductDetails";
@@ -36,7 +36,7 @@ export async function generateMetadata(props: PageProps): Promise<Metadata> {
 export default async function ProductPage(props: PageProps) {
   const product = await resolveProduct(props);
   // The navigation snapshot can happen before the responsive image is decoded.
-  const thumbnail = await readFile(join(process.cwd(), "public", "signature", `${product.slug}-thumb.webp`));
+  const thumbnail = await readFile(join(process.cwd(), "public", product.backThumbnail.slice(storefrontHome.length)));
   const preview = `data:image/webp;base64,${thumbnail.toString("base64")}`;
 
   return (

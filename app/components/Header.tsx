@@ -16,8 +16,7 @@ type HeaderSection = "hero" | StorefrontSection;
 
 const sectionHash = (section: StorefrontSection) => `#${section}`;
 const homeSection = (section: StorefrontSection) => `${storefrontHome}${sectionHash(section)}`;
-export function Header({ productPage = false, collectionPage = false }: { productPage?: boolean; collectionPage?: boolean }) {
-  const innerPage = productPage || collectionPage;
+export function Header({ productPage: innerPage = false }: { productPage?: boolean }) {
   const { navigate } = useCollectionNavigation();
   const header = useRef<HTMLElement>(null);
   const [section, setSection] = useState<HeaderSection | null>(null);

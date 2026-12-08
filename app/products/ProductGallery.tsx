@@ -100,15 +100,15 @@ export function ProductGallery({ product, preview, ref }: { product: Product; pr
             {!backDecoded && (
               // eslint-disable-next-line @next/next/no-img-element
               <img className="product-preview" data-active={active === 0} src={preview}
-                width={1280} height={1379} alt="" aria-hidden="true" draggable={false} />
+                width={1280} height={1280} alt="" aria-hidden="true" draggable={false} />
             )}
             {photos.map((photo, index) => (
               // eslint-disable-next-line @next/next/no-img-element
               <img key={photo.src} ref={(image) => { images.current[index] = image; }}
                 className={index === 0 ? "product-photo product-photo-back" : "product-photo"}
-                data-active={index === active} aria-hidden={index !== active}
+                data-active={index === active} data-garment={index < sizeChartIndex} aria-hidden={index !== active}
                 src={photo.src} srcSet={photo.srcSet} sizes="(width < 720px) min(76vw, 414px), min(48vw, 530px)"
-                width={1280} height={1379} draggable={false}
+                width={1280} height={1280} draggable={false}
                 fetchPriority={index === 0 ? "high" : "low"} decoding="async"
                 onLoad={index === 0 ? decodeBack : undefined}
                 alt={`${product.title}, ${photo.label.toLocaleLowerCase("ru")}`} />

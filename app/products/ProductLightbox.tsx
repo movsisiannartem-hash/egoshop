@@ -62,8 +62,8 @@ export function ProductLightbox({ ref, photos, onSelect }: {
     const detail = slide?.querySelector<HTMLImageElement>(".lightbox-detail");
     const fallback = slide?.querySelector<HTMLImageElement>(".lightbox-placeholder");
     const image = detail?.naturalWidth ? detail : fallback;
-    const naturalWidth = image?.naturalWidth || 1280;
-    const naturalHeight = image?.naturalHeight || 1379;
+    const naturalWidth = image?.naturalWidth || 2048;
+    const naturalHeight = image?.naturalHeight || 2048;
     const fit = Math.min(rect.width / naturalWidth, rect.height / naturalHeight);
     return {
       x: rect.x + rect.width / 2,

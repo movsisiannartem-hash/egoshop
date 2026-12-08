@@ -45,7 +45,7 @@ export function ProductSlide({
           data-srcset={initial ? undefined : srcSet}
           data-src={initial ? undefined : product.image}
           width={1280}
-          height={1379}
+          height={1280}
           alt=""
           draggable={false}
           fetchPriority={initial ? "high" : "low"}

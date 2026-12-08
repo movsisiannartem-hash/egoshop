@@ -7,6 +7,7 @@
   --unit: min(1vw, 1.77svh);
   --ease-out: cubic-bezier(.22, 1, .36, 1);
   --feedback-time: 160ms;
+  --garment-display-scale: 1.14;
   --header-height: max(66px, calc(5.35 * var(--unit)));
   --header-inset: clamp(36px, 5vw, 108px);
   --header-start: max(var(--header-inset), env(safe-area-inset-left));
@@ -71,16 +72,16 @@ button:not(.product-slide):active { opacity: .68; }
 
 .header[data-catalog-visible="true"],
 .header[data-about-visible="true"],
-.signature:has(:is(#catalog, #about):target) .header[data-section-ready="false"],
-:is(.product-page, .collection-page) .header {
+.signature:has(:is(#catalog, #about, .collection-row):target) .header[data-section-ready="false"],
+.product-page .header {
   background: #fff;
   color: #000;
 }
 
 .header[data-catalog-visible="true"] .header-wordmark,
 .header[data-about-visible="true"] .header-wordmark,
-.signature:has(:is(#catalog, #about):target) .header[data-section-ready="false"] .header-wordmark,
-:is(.product-page, .collection-page) .header-wordmark {
+.signature:has(:is(#catalog, #about, .collection-row):target) .header[data-section-ready="false"] .header-wordmark,
+.product-page .header-wordmark {
   filter: brightness(0);
 }
 
@@ -95,7 +96,7 @@ button:not(.product-slide):active { opacity: .68; }
 }
 
 .header-home[data-visible="true"] { opacity: 1; }
-.signature:has(:is(#catalog, #about, #contacts):target) .header[data-section-ready="false"] .header-home { opacity: 1; }
+.signature:has(:is(#catalog, #about, #contacts, .collection-row):target) .header[data-section-ready="false"] .header-home { opacity: 1; }
 .header-home:focus-visible { outline: 2px solid currentColor; outline-offset: -2px; }
 .header-wordmark { display: block; width: clamp(56px, 5.2vw, 76px); height: auto; }
 
@@ -230,7 +231,7 @@ button:not(.product-slide):active { opacity: .68; }
   clip-path: polygon(1% 46%, 12% 21%, 20% 10%, 40% 1%, 60% 1%, 80% 10%, 88% 21%, 99% 46%, 81% 54%, 80% 96%, 68% 99%, 32% 99%, 20% 96%, 19% 54%);
 }
 
-.product-slide img { display: block; width: 100%; height: auto; aspect-ratio: 1280 / 1379; }
+.product-slide img { display: block; width: 100%; height: auto; aspect-ratio: 1280 / 1379; object-fit: contain; transform: scale(var(--garment-display-scale)); }
 .product-slide:focus-visible { outline-offset: -3px; }
 
 @property --edge-solid {

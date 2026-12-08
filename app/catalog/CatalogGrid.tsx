@@ -222,7 +222,7 @@ export function CatalogGrid({ products }: { products: readonly Product[] }) {
             srcSet={`${product.smallImage} 640w, ${product.mediumImage} 960w, ${product.image} 1280w, ${product.largeImage} 1920w`}
             sizes={whiteSizes}
             width={1280}
-            height={1379}
+            height={1280}
             decoding="async"
             fetchPriority="low"
             alt={`Футболка ${product.title}, вид сзади, принт с ${product.player}`}
@@ -258,7 +258,7 @@ export function CatalogGrid({ products }: { products: readonly Product[] }) {
                     className="catalog-front"
                     src={product.frontImage}
                     width={960}
-                    height={1034}
+                    height={960}
                     alt=""
                     aria-hidden="true"
                     draggable={false}

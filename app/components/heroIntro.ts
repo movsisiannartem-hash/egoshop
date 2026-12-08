@@ -6,7 +6,7 @@ export const heroIntroScript = `
   const navigation = performance.getEntriesByType("navigation")[0];
   const internalReferrer = ["products/", "collections/"].some((section) =>
     document.referrer.startsWith(location.origin + location.pathname + section));
-  const sectionLink = ["#top", "#catalog", "#about", "#contacts"].includes(location.hash);
+  const sectionLink = ["#top", "#catalog", "#about", "#contacts"].includes(location.hash) || location.hash.startsWith("#collection-");
   if (!hero || sectionLink || internalReferrer || motion.matches || navigator.connection?.saveData || navigation?.type === "back_forward") return;
 
   const start = performance.now();

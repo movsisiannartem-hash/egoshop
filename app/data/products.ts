@@ -9,10 +9,12 @@ export type Product = Readonly<{
   smallImage: string;
   mediumImage: string;
   largeImage: string;
+  backOriginal: string;
   slug: string;
   player: string;
   price: number;
   frontImage: string;
+  frontOriginal: string;
   backThumbnail: string;
   frontThumbnail: string;
   sizes: readonly ShirtSize[];
@@ -23,7 +25,7 @@ export type Product = Readonly<{
 }>;
 
 const basePath = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
-const frontImage = `${basePath}/signature/ego-front.webp`;
+const garmentPath = `${basePath}/signature/garments`;
 
 export const storefrontHome = `${basePath}/`;
 export const sizeChartImage = `${basePath}/signature/size-chart.png`;
@@ -46,14 +48,16 @@ function shirt(collectionId: string, id: string, title: string, slug: string, pl
     title,
     player,
     price: 2000,
-    frontImage,
-    frontThumbnail: `${basePath}/signature/ego-front-thumb.webp`,
-    backThumbnail: `${basePath}/signature/${slug}-thumb.webp`,
+    frontImage: `${garmentPath}/ego-front-960.webp`,
+    frontOriginal: `${garmentPath}/ego-front.png`,
+    frontThumbnail: `${garmentPath}/ego-front-thumb.webp`,
+    backThumbnail: `${garmentPath}/${slug}-thumb.webp`,
+    backOriginal: `${garmentPath}/${slug}.png`,
     sizes: shirtSizes,
-    image: `${basePath}/signature/${slug}-1280.webp`,
-    smallImage: `${basePath}/signature/${slug}-640.webp`,
-    mediumImage: `${basePath}/signature/${slug}-960.webp`,
-    largeImage: `${basePath}/signature/${slug}-1920.webp`,
+    image: `${garmentPath}/${slug}-1280.webp`,
+    smallImage: `${garmentPath}/${slug}-640.webp`,
+    mediumImage: `${garmentPath}/${slug}-960.webp`,
+    largeImage: `${garmentPath}/${slug}-1920.webp`,
     slug,
   };
 }
@@ -95,6 +99,7 @@ const collectionRegistry: readonly Collection[] = [
 export const collections = collectionRegistry.filter(({ published }) => published).sort((a, b) => a.order - b.order);
 export const products = inventory.filter(({ collectionId }) => collections.some(({ id }) => id === collectionId));
 export const collectionProducts = (id: string) => products.filter(({ collectionId }) => collectionId === id);
-export const collectionHref = (slug: string) => `${storefrontHome}collections/${slug}/`;
+export const collectionAnchor = (slug: string) => `collection-${slug}`;
+export const collectionHref = (slug: string) => `${storefrontHome}#${collectionAnchor(slug)}`;
 
 export const initialProductIndex = Math.max(0, products.findIndex(({ slug }) => slug === "prove-by-actions"));

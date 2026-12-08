@@ -83,9 +83,9 @@ export function SearchPanel({ dialog, input }: {
                     <a className="search-result search-collection-result" href={url} onClick={(event) => {
                       if (!isSameTabClick(event)) return;
                       event.preventDefault();
-                      dialog.close(() => navigate(url, "forward"));
+                      dialog.close(() => navigate(url));
                     }}>
-                      {cover && <img src={cover.backThumbnail} alt="" width={54} height={58} />}
+                      {cover && <img src={cover.backThumbnail} alt="" width={54} height={54} />}
                       <span className="shop-model">
                         <span className="shop-title">{collection.title}</span>
                         <span className="shop-player">Коллекция</span>
@@ -98,7 +98,7 @@ export function SearchPanel({ dialog, input }: {
               {results.map((product) => (
                 <li key={product.id}>
                   <a className="search-result" href={productHref(product.slug)} onClick={(event) => navigateToProduct(event, dialog)}>
-                    <img src={product.backThumbnail} alt="" width={54} height={58} />
+                    <img src={product.backThumbnail} alt="" width={54} height={54} />
                     <span className="shop-model">
                       <span className="shop-title">{product.title}</span>
                       <span className="shop-player">{product.player}</span>

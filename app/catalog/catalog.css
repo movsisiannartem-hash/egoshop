@@ -1,42 +1,23 @@
 .catalog {
-  --catalog-inset: clamp(40px, 4vw, 64px);
+  --catalog-inset: clamp(14px, 4vw, 64px);
   --catalog-column-gap: clamp(24px, 3vw, 36px);
   --catalog-top: clamp(24px, 3vw, 36px);
-  --catalog-scale: 1;
-  --catalog-player-color: #aaa;
-  inline-size: min(100%, 1200px);
-  margin-inline: auto;
-  padding-inline: max(var(--catalog-inset), env(safe-area-inset-left))
-    max(var(--catalog-inset), env(safe-area-inset-right));
-  padding-block: var(--catalog-top) 88px;
-  scroll-margin-block-start: var(--header-height);
-}
-
-.collection-page .catalog {
-  position: relative;
-  z-index: 1;
   --catalog-scale: 1.12;
   --catalog-player-color: #777;
-  inline-size: 100%;
-  padding-block-start: var(--catalog-top);
-  background: #fff;
-  color: #000;
-  color-scheme: light;
+  margin-inline: auto;
+  padding-inline: var(--catalog-inset);
+  padding-block: var(--catalog-top) 88px;
 }
 
 .catalog-grid {
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
-  gap: clamp(60px, 5vw, 72px) var(--catalog-column-gap);
+  gap: clamp(94px, calc(5vw + 34px), 106px) var(--catalog-column-gap);
   max-inline-size: 1056px;
   margin: 0 auto;
   padding: 0;
   list-style: none;
-}
-
-.collection-page .catalog-grid {
-  row-gap: clamp(94px, calc(5vw + 34px), 106px);
 }
 
 .catalog-link { display: block; color: inherit; text-decoration: none; }
@@ -63,6 +44,7 @@
   inline-size: 100%;
   block-size: 100%;
   object-fit: contain;
+  transform: scale(var(--garment-display-scale));
   pointer-events: none;
 }
 
@@ -128,7 +110,7 @@
 
 @media (width < 720px) {
   .catalog {
-    --catalog-inset: clamp(20px, 5.75vw, 28px);
+    --catalog-inset: 0px;
     --catalog-top: 28px;
     padding-block-end: 72px;
   }
@@ -138,10 +120,9 @@
   }
 
   .catalog-grid {
-    row-gap: 30px;
+    row-gap: 64px;
     max-inline-size: 460px;
   }
-  .collection-page .catalog-grid { row-gap: 64px; }
 
   .catalog-card { flex-basis: 100%; }
   .catalog-details { margin-block-start: 11px; }
