@@ -130,6 +130,7 @@ export function Header({ productPage = false, collectionPage = false, allProduct
 
   return (
     <header ref={header} className="header" data-catalog-visible={section === "catalog"} data-about-visible={section === "about"}
+      data-hero-visible={!innerPage && (section === null || section === "hero")}
       data-section-ready={innerPage || section !== null}>
       <StorefrontNavigation sectionHref={destination} onSection={onSection} />
       <a className="header-home" href={innerPage ? storefrontHome : "#top"} inert={!showWordmark} data-visible={showWordmark}

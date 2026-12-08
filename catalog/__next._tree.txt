@@ -1,6 +1,6 @@
-:HL["/egoshop/_next/static/css/16343d2802b380a7.css","style"]
+:HL["/egoshop/_next/static/css/f84a10455fa09516.css","style"]
 :HL["/egoshop/_next/static/css/9717f86cac0291d4.css","style"]
 :HL["/egoshop/_next/static/css/c54293e774c37509.css","style"]
 2:[["children",{"s":"__PAGE__","h":160}]]
 1:[["children",{"s":"catalog","h":96,"c":"$Q2"}]]
-0:{"b":"06-9e2oklw3S469UhgwxP","t":{"t":{"s":"","h":80,"c":"$Q1"}}}
+0:{"b":"wT9ObAc2jM3UOUVfWG6xJ","t":{"t":{"s":"","h":80,"c":"$Q1"}}}
