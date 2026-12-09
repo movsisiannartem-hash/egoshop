@@ -8,7 +8,7 @@
   --founder-inset: clamp(20px, 5vw, 64px);
   padding-inline: max(var(--founder-inset), env(safe-area-inset-left))
     max(var(--founder-inset), env(safe-area-inset-right));
-  padding-block: clamp(36px, 4vw, 60px) clamp(56px, 7vw, 100px);
+  padding-block: clamp(36px, 3.5vw, 52px) clamp(56px, 7vw, 100px);
 }
 
 .founder-content ::selection { background: #000; color: #fff; }
@@ -55,7 +55,7 @@
   inline-size: 100%;
   max-inline-size: 1080px;
   block-size: auto;
-  margin: clamp(24px, 3.2vw, 44px) auto 0;
+  margin: clamp(24px, 2.8vw, 38px) auto 0;
 }
 
 .founder-placeholder {
@@ -87,6 +87,7 @@
   font-weight: 750;
   letter-spacing: -.03em;
   line-height: 1.17;
+  text-wrap: balance;
 }
 
 .founder-chapter p { margin: 0; }
@@ -100,6 +101,7 @@
   font-weight: 750;
   letter-spacing: -.034em;
   line-height: 1.16;
+  text-wrap: balance;
 }
 
 .founder-chapter-photo {
@@ -131,6 +133,7 @@
 
 .founder-collections svg { flex: none; }
 .founder-collections:focus-visible { outline: 2px solid #000; outline-offset: 3px; }
+.founder-collections:active { opacity: .8; }
 
 @media (width < 720px) {
   .founder-content { --founder-inset: clamp(20px, 5.5vw, 24px); padding-block-start: 30px; }
@@ -141,4 +144,34 @@
   .founder-chapter h2 { font-size: clamp(1.5rem, 5.8vw, 1.75rem); margin-block-end: 14px; }
   .founder-chapter .founder-emphasis { font-size: clamp(1.75rem, 6.8vw, 2rem); }
   .founder-collections { inline-size: min(100%, 360px); }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  /* The storefront's page transition already carries the intro during in-site navigation. */
+  html:not([data-collection-transition]) .founder-intro-copy {
+    transition: opacity 350ms var(--ease-out), transform 350ms var(--ease-out);
+  }
+
+  html:not([data-collection-transition]) .founder-hero-photo {
+    transition: opacity 350ms var(--ease-out) 60ms, transform 350ms var(--ease-out) 60ms;
+  }
+
+  @starting-style {
+    html:not([data-collection-transition]) .founder-intro-copy {
+      opacity: .84;
+      transform: translateY(8px);
+    }
+
+    html:not([data-collection-transition]) .founder-hero-photo {
+      opacity: .88;
+      transform: translateY(5px);
+    }
+  }
+
+  .founder-collections { transition: opacity var(--feedback-time) var(--ease-out); }
+  .founder-collections svg { transition: transform var(--feedback-time) var(--ease-out); }
+
+  @media (hover: hover) and (pointer: fine) {
+    .founder-collections:hover svg { transform: translate(2px, -2px); }
+  }
 }

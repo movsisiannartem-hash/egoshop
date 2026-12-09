@@ -3,4 +3,4 @@
 :HL["/egoshop/_next/static/css/c54293e774c37509.css","style"]
 2:[["children",{"s":"__PAGE__","h":160}]]
 1:[["children",{"s":"catalog","h":96,"c":"$Q2"}]]
-0:{"b":"jlDIY5YTFfGID5AezJOmW","t":{"t":{"s":"","h":80,"c":"$Q1"}}}
+0:{"b":"m0bHtLJ09Q1tVwvtxXciA","t":{"t":{"s":"","h":80,"c":"$Q1"}}}

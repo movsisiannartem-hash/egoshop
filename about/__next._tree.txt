@@ -1,7 +1,7 @@
 :HL["/egoshop/_next/static/css/b55b8d52d25104e9.css","style"]
-:HL["/egoshop/_next/static/css/ab9aa9b6fd71cb1c.css","style"]
+:HL["/egoshop/_next/static/css/ade0db8b0342f8f5.css","style"]
 :HL["/egoshop/_next/static/css/c54293e774c37509.css","style"]
 :HL["/egoshop/_next/static/css/9717f86cac0291d4.css","style"]
 2:[["children",{"s":"__PAGE__","h":160}]]
 1:[["children",{"s":"about","h":96,"c":"$Q2"}]]
-0:{"b":"jlDIY5YTFfGID5AezJOmW","t":{"t":{"s":"","h":80,"c":"$Q1"}}}
+0:{"b":"m0bHtLJ09Q1tVwvtxXciA","t":{"t":{"s":"","h":80,"c":"$Q1"}}}

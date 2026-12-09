@@ -22,7 +22,7 @@
 }
 
 .about-ego-copy {
-  color: #767676;
+  color: #595959;
   font-size: clamp(1rem, 1.25vw, 1.125rem);
   line-height: 1.6;
   overflow-wrap: anywhere;
@@ -63,6 +63,9 @@
   touch-action: manipulation;
 }
 
+.about-ego-link:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+.about-ego-link:active { opacity: .75; }
+
 .about-ego-photo {
   display: block;
   inline-size: 100%;
@@ -94,45 +97,25 @@
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  .about-ego-inner {
-    --about-rise: 16px;
-    --about-photo-offset: 18px, 0;
-    --about-duration: 540ms;
-    --about-stagger: 110ms;
+  .about-ego-inner[data-reveal="shown"] :is(.about-ego-copy, .about-ego-photo) {
+    transition: opacity 380ms var(--ease-out), transform 380ms var(--ease-out);
   }
 
-  .about-ego-inner[data-reveal="shown"] :is(.about-ego-copy > *, .about-ego-photo) {
-    transition: opacity var(--about-duration) var(--ease-out) var(--about-delay, 0ms),
-      transform var(--about-duration) var(--ease-out) var(--about-delay, 0ms);
-  }
+  .about-ego-inner[data-reveal="shown"] .about-ego-photo { transition-delay: 60ms; }
 
-  .about-ego-copy h2 ~ p { --about-delay: var(--about-stagger); }
-  .about-ego-copy p + p,
-  .about-ego-link { --about-delay: calc(2 * var(--about-stagger)); }
-  .about-ego-photo { --about-delay: calc(3 * var(--about-stagger)); }
-
-  .about-ego-inner[data-reveal="pending"]:not(:focus-within) .about-ego-copy > * {
-    opacity: 0;
-    transform: translateY(var(--about-rise));
+  .about-ego-inner[data-reveal="pending"]:not(:focus-within) .about-ego-copy {
+    opacity: .75;
+    transform: translateY(10px);
   }
 
   .about-ego-inner[data-reveal="pending"]:not(:focus-within) .about-ego-photo {
-    opacity: 0;
-    transform: translate(var(--about-photo-offset));
+    opacity: .8;
+    transform: translateY(6px);
   }
 
   .about-ego-link svg { transition: transform var(--feedback-time) var(--ease-out); }
 
   @media (hover: hover) and (pointer: fine) {
     .about-ego-link:hover svg { transform: translate(2px, -2px); }
-  }
-
-  @media (width < 720px) {
-    .about-ego-inner {
-      --about-rise: 10px;
-      --about-photo-offset: 0, 10px;
-      --about-duration: 460ms;
-      --about-stagger: 80ms;
-    }
   }
 }

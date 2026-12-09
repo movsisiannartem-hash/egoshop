@@ -28,9 +28,11 @@ export default function AboutPage() {
       <Header founderPage />
       <main className="founder-content" aria-labelledby="founder-title">
         <header className="founder-intro">
-          <p className="founder-eyebrow">История EGO</p>
-          <h1 id="founder-title" tabIndex={-1}>{founderHeadline}</h1>
-          <p className="founder-subtitle">{founderSubtitle}</p>
+          <div className="founder-intro-copy">
+            <p className="founder-eyebrow">История EGO</p>
+            <h1 id="founder-title" tabIndex={-1}>{founderHeadline}</h1>
+            <p className="founder-subtitle">{founderSubtitle}</p>
+          </div>
           {founderPhotos.hero ? <FounderPhoto photo={founderPhotos.hero} className="founder-hero-photo" /> :
             founderPhotos.showHeroPlaceholder && (
               <div className="founder-hero-photo founder-placeholder">
