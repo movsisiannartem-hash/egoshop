@@ -4,7 +4,7 @@ export const heroIntroScript = `
   const hero = document.currentScript?.parentElement;
   const motion = matchMedia("(prefers-reduced-motion: reduce)");
   const navigation = performance.getEntriesByType("navigation")[0];
-  const internalReferrer = ["products/", "collections/", "catalog/"].some((section) =>
+  const internalReferrer = ["products/", "collections/", "catalog/", "about/"].some((section) =>
     document.referrer.startsWith(location.origin + location.pathname + section));
   const sectionLink = ["#top", "#catalog", "#about", "#contacts"].includes(location.hash) || location.hash.startsWith("#collection-");
   if (!hero || sectionLink || internalReferrer || motion.matches || navigator.connection?.saveData || navigation?.type === "back_forward") return;

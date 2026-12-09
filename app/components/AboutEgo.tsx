@@ -1,10 +1,16 @@
 "use client";
 
+import Link from "next/link";
+import { ArrowUpRightIcon } from "@phosphor-icons/react";
 import { useEffect, useRef } from "react";
+import { aboutHref, aboutRoute, brandIntroduction, founderHeadline, founderPhotos, founderSubtitle } from "../data/founder";
+import { useCollectionNavigation } from "./collectionNavigation";
+import { FounderPhoto } from "./FounderPhoto";
 import "./about-ego.css";
 
 export function AboutEgo() {
   const composition = useRef<HTMLDivElement>(null);
+  const { navigate } = useCollectionNavigation();
 
   useEffect(() => {
     const block = composition.current;
@@ -34,11 +40,19 @@ export function AboutEgo() {
     <section id="about" className="about-ego" tabIndex={-1} aria-labelledby="about-ego-title">
       <div className="about-ego-inner" ref={composition}>
         <div className="about-ego-copy">
-          <h2 id="about-ego-title">О бренде</h2>
-          <p>Здесь будет основной текст о бренде.</p>
-          <p>Здесь будет дополнительный текст о бренде.</p>
+          <p className="about-ego-label">О бренде</p>
+          <h2 id="about-ego-title">{founderHeadline}</h2>
+          <p>{brandIntroduction}</p>
+          <p>{founderSubtitle}</p>
+          <Link className="about-ego-link" href={aboutRoute} scroll={false} onNavigate={(event) => {
+            event.preventDefault();
+            navigate(aboutHref, "forward");
+          }}>
+            История EGO <ArrowUpRightIcon size={18} weight="light" aria-hidden="true" />
+          </Link>
         </div>
-        <div className="about-ego-photo">Здесь будет фото</div>
+        {founderPhotos.home ? <FounderPhoto photo={founderPhotos.home} className="about-ego-photo" /> :
+          <div className="about-ego-photo about-ego-placeholder">Здесь будет фото</div>}
       </div>
     </section>
   );

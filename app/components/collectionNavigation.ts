@@ -64,7 +64,7 @@ export function useCollectionNavigation() {
   };
 }
 
-export function useStorefrontArrival() {
+export function useStorefrontArrival(focusId = "collection-title") {
   useLayoutEffect(() => {
     const pathname = location.pathname;
     const target = arrival?.pathname === pathname ? arrival : undefined;
@@ -74,7 +74,7 @@ export function useStorefrontArrival() {
       const header = document.querySelector<HTMLElement>(".header");
       const top = saved?.y ?? (anchor ? window.scrollY + anchor.getBoundingClientRect().top - (header?.offsetHeight ?? 0) : 0);
       window.scrollTo({ top, behavior: "instant" });
-      if (focus) (anchor ?? document.getElementById("collection-title"))?.focus({ preventScroll: true });
+      if (focus) (anchor ?? document.getElementById(focusId))?.focus({ preventScroll: true });
     };
     const restoreSectionOnPop = () => {
       if (pathname === location.pathname && history.scrollRestoration === "manual") restoreScroll(false);
@@ -97,5 +97,5 @@ export function useStorefrontArrival() {
       queueMicrotask(target.finish);
     }
     return () => window.removeEventListener("popstate", restoreSectionOnPop);
-  }, []);
+  }, [focusId]);
 }

@@ -97,9 +97,9 @@ export function scrollToSectionAfterMenu(id: StorefrontSection) {
   });
 }
 
-export function scrollToTop() {
+export function scrollToTop(focusId = "signature-title") {
   cancelAnimationFrame(pendingSectionScroll);
   if (location.hash) pushSection(location.pathname + location.search);
-  document.getElementById("signature-title")?.focus({ preventScroll: true });
+  document.getElementById(focusId)?.focus({ preventScroll: true });
   scrollWindow(0);
 }

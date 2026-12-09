@@ -7,6 +7,7 @@
   background: #fff;
   color: #000;
   color-scheme: light;
+  overflow: clip;
 }
 
 .about-ego:focus { outline: none; }
@@ -14,14 +15,13 @@
 .about-ego-inner {
   display: grid;
   grid-template-columns: minmax(0, 45fr) minmax(0, 55fr);
-  align-items: start;
-  gap: clamp(32px, calc(15vw - 76px), 148px);
+  align-items: center;
+  gap: clamp(32px, 6vw, 100px);
   max-inline-size: 1320px;
   margin-inline: auto;
 }
 
 .about-ego-copy {
-  padding-block-start: clamp(36px, 5vw, 74px);
   color: #767676;
   font-size: clamp(1rem, 1.25vw, 1.125rem);
   line-height: 1.6;
@@ -29,19 +29,47 @@
 }
 
 .about-ego-copy h2 {
-  margin: 0 0 clamp(24px, 3.2vw, 46px);
+  margin: 0 0 clamp(18px, 2.2vw, 32px);
   color: #000;
-  font-size: clamp(3.5rem, 5.3vw, 4.5rem);
-  font-weight: 700;
+  font-size: clamp(2.125rem, 3.65vw, 3.5rem);
+  font-weight: 750;
   letter-spacing: -.035em;
-  line-height: 1.04;
+  line-height: 1.09;
   text-wrap: balance;
 }
 
-.about-ego-copy p { margin: 0; max-inline-size: 42ch; }
-.about-ego-copy p + p { margin-block-start: clamp(14px, 1.55vw, 22px); }
+.about-ego-copy p { margin: 0; max-inline-size: 46ch; }
+.about-ego-copy p + p { margin-block-start: clamp(12px, 1.2vw, 18px); }
+
+.about-ego-copy .about-ego-label {
+  margin-block-end: 14px;
+  color: #666;
+  font-size: clamp(.8125rem, 1.15vw, 1rem);
+  font-weight: 550;
+  letter-spacing: .24em;
+  text-transform: uppercase;
+}
+
+.about-ego-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-block-size: 44px;
+  margin-block-start: clamp(8px, 1.3vw, 18px);
+  color: #000;
+  font-size: 1rem;
+  font-weight: 670;
+  text-decoration: none;
+  touch-action: manipulation;
+}
 
 .about-ego-photo {
+  display: block;
+  inline-size: 100%;
+  block-size: auto;
+}
+
+.about-ego-placeholder {
   display: grid;
   place-items: center;
   aspect-ratio: 644 / 581;
@@ -59,10 +87,10 @@
     padding-block: 8px 72px;
   }
 
-  .about-ego-inner { grid-template-columns: minmax(0, 1fr); gap: 29px; }
-  .about-ego-copy { padding-block-start: 0; font-size: clamp(.9375rem, 4vw, 1rem); }
-  .about-ego-copy h2 { margin-block-end: 19px; font-size: clamp(2.125rem, 9.7vw, 2.625rem); }
-  .about-ego-photo { aspect-ratio: 5 / 4; }
+  .about-ego-inner { grid-template-columns: minmax(0, 1fr); gap: 20px; }
+  .about-ego-copy { font-size: clamp(.9375rem, 4vw, 1rem); }
+  .about-ego-copy h2 { font-size: clamp(1.875rem, 8.3vw, 2.625rem); }
+  .about-ego-placeholder { aspect-ratio: 5 / 4; }
 }
 
 @media (prefers-reduced-motion: no-preference) {
@@ -78,18 +106,25 @@
       transform var(--about-duration) var(--ease-out) var(--about-delay, 0ms);
   }
 
-  .about-ego-copy p { --about-delay: var(--about-stagger); }
-  .about-ego-copy p + p { --about-delay: calc(2 * var(--about-stagger)); }
+  .about-ego-copy h2 ~ p { --about-delay: var(--about-stagger); }
+  .about-ego-copy p + p,
+  .about-ego-link { --about-delay: calc(2 * var(--about-stagger)); }
   .about-ego-photo { --about-delay: calc(3 * var(--about-stagger)); }
 
-  .about-ego-inner[data-reveal="pending"] .about-ego-copy > * {
+  .about-ego-inner[data-reveal="pending"]:not(:focus-within) .about-ego-copy > * {
     opacity: 0;
     transform: translateY(var(--about-rise));
   }
 
-  .about-ego-inner[data-reveal="pending"] .about-ego-photo {
+  .about-ego-inner[data-reveal="pending"]:not(:focus-within) .about-ego-photo {
     opacity: 0;
     transform: translate(var(--about-photo-offset));
+  }
+
+  .about-ego-link svg { transition: transform var(--feedback-time) var(--ease-out); }
+
+  @media (hover: hover) and (pointer: fine) {
+    .about-ego-link:hover svg { transform: translate(2px, -2px); }
   }
 
   @media (width < 720px) {

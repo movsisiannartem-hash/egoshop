@@ -3,6 +3,7 @@
 import { MagnifyingGlassIcon, ToteSimpleIcon, UserIcon } from "@phosphor-icons/react";
 import { useEffect, useRef, useState } from "react";
 import { useCartQuantity } from "../data/cart";
+import { aboutHref } from "../data/founder";
 import { catalogHref, storefrontHome } from "../data/products";
 import { HeroBrandLogo } from "./HeroBrandLogo";
 import { CartPanel, SearchPanel } from "./ShopPanels";
@@ -16,12 +17,13 @@ type HeaderSection = "hero" | StorefrontSection;
 
 const sectionHash = (section: StorefrontSection) => `#${section}`;
 const homeSection = (section: StorefrontSection) => `${storefrontHome}${sectionHash(section)}`;
-export function Header({ productPage = false, collectionPage = false, allProducts = false }: {
+export function Header({ productPage = false, collectionPage = false, allProducts = false, founderPage = false }: {
   productPage?: boolean;
   collectionPage?: boolean;
   allProducts?: boolean;
+  founderPage?: boolean;
 }) {
-  const innerPage = productPage || collectionPage;
+  const innerPage = productPage || collectionPage || founderPage;
   const { navigate } = useCollectionNavigation();
   const header = useRef<HTMLElement>(null);
   const [section, setSection] = useState<HeaderSection | null>(null);
@@ -107,7 +109,8 @@ export function Header({ productPage = false, collectionPage = false, allProduct
 
   function destination(target: StorefrontDestination) {
     if (target === "catalog") return allProducts ? "#catalog-products" : catalogHref;
-    if (target === "contacts" && collectionPage) return "#contacts";
+    if (target === "about") return aboutHref;
+    if (target === "contacts" && (collectionPage || founderPage)) return "#contacts";
     const section = target === "collections" ? "catalog" : target;
     return innerPage ? homeSection(section) : sectionHash(section);
   }
@@ -120,6 +123,9 @@ export function Header({ productPage = false, collectionPage = false, allProduct
   function onSection(target: StorefrontDestination) {
     if (target === "catalog") {
       goToCatalog();
+    } else if (target === "about") {
+      if (founderPage) scrollToTop("founder-title");
+      else navigate(aboutHref, "forward");
     } else {
       const section = target === "collections" ? "catalog" : target;
       const href = destination(target);

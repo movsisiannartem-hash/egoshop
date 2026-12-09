@@ -39,12 +39,12 @@ button {
 button:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
 button:not(.product-slide):active { opacity: .68; }
 
-:is(.signature, .product-page, .collection-page) {
+:is(.signature, .product-page, .collection-page, .founder-page) {
   --storefront-viewport: max(100vh, var(--storefront-viewport-floor, 0px));
 }
 
 @supports (height: 100lvh) {
-  :is(.signature, .product-page, .collection-page) {
+  :is(.signature, .product-page, .collection-page, .founder-page) {
     --storefront-viewport: max(100lvh, var(--storefront-viewport-floor, 0px));
   }
 }
@@ -78,7 +78,7 @@ button:not(.product-slide):active { opacity: .68; }
 .header[data-catalog-visible="true"],
 .header[data-about-visible="true"],
 .signature:has(:is(#catalog, #about, .collection-row):target) .header[data-section-ready="false"],
-:is(.product-page, .collection-page) .header {
+:is(.product-page, .collection-page, .founder-page) .header {
   background: #fff;
   color: #000;
 }
@@ -86,7 +86,7 @@ button:not(.product-slide):active { opacity: .68; }
 .header[data-catalog-visible="true"] .header-wordmark,
 .header[data-about-visible="true"] .header-wordmark,
 .signature:has(:is(#catalog, #about, .collection-row):target) .header[data-section-ready="false"] .header-wordmark,
-:is(.product-page, .collection-page) .header-wordmark {
+:is(.product-page, .collection-page, .founder-page) .header-wordmark {
   filter: brightness(0);
 }
 

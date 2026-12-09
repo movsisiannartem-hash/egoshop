@@ -18,7 +18,7 @@ function navigateToProduct(event: MouseEvent<HTMLAnchorElement>, dialog: Storefr
   event.preventDefault();
   const url = event.currentTarget.href;
   dialog.close(() => {
-    if (document.querySelector(".signature, .collection-page")) rememberStorefrontEntry();
+    if (document.querySelector(".signature, .collection-page, .founder-page")) rememberStorefrontEntry();
     window.location.assign(url);
   });
 }
